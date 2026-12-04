@@ -192,14 +192,14 @@ def main() -> int:
         customers.append({**c, "mgdNow": round(mgd, 1)})
         for src, share in c["sources"]:
             if src in draws:
-                draws[src].append({"to": c["name"], "mgd": round(mgd * share, 1)})
+                draws[src].append({"to": c["name"], "mgd": round(mgd * share, 1), "basis": c.get("basis")})
     t_out: dict[str, list] = {rid: [] for rid in res_ids}
     t_in: dict[str, list] = {rid: [] for rid in res_ids}
     for t in cfg["transfers"]:
         if t["from"] in t_out:
-            t_out[t["from"]].append({"to": t["to"], "name": t["name"], "mgd": t["avgMgd"]})
+            t_out[t["from"]].append({"to": t["to"], "name": t["name"], "mgd": t["avgMgd"], "basis": t.get("basis")})
         if t["to"] in t_in:
-            t_in[t["to"]].append({"from": t["from"], "name": t["name"], "mgd": t["avgMgd"]})
+            t_in[t["to"]].append({"from": t["from"], "name": t["name"], "mgd": t["avgMgd"], "basis": t.get("basis")})
 
     reservoirs = []
     for r in cfg["reservoirs"]:

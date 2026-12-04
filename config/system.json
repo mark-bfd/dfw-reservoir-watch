@@ -632,31 +632,38 @@
       "owner": "trwd",
       "lat": 32.76,
       "lon": -97.35,
-      "avgMgd": 230,
-      "note": "Fort Worth retail and wholesale demand. Split across sources is a modeled estimate.",
+      "avgMgd": 228.7,
+      "note": "TRWD 2024 Water Conservation and Drought Contingency Plan, App. D p. 4: Fort Worth bought 83.48 billion gallons in 2023 (228.7 MGD). TRWD states 80-85% of supply to its main customers comes from Cedar Creek and Richland-Chambers; the even split between those two, and the rest across the West Fork lakes, are estimates.",
       "sources": [
         [
-          "eagle-mountain",
-          0.25
-        ],
-        [
-          "worth",
-          0.15
-        ],
-        [
-          "benbrook",
-          0.1
-        ],
-        [
           "cedar-creek",
-          0.25
+          0.4125
         ],
         [
           "richland-chambers",
-          0.25
+          0.4125
+        ],
+        [
+          "eagle-mountain",
+          0.0875
+        ],
+        [
+          "worth",
+          0.0525
+        ],
+        [
+          "benbrook",
+          0.035
         ]
       ],
-      "label": "left"
+      "label": "left",
+      "basis": {
+        "kind": "published",
+        "year": 2023,
+        "split": "statement",
+        "url": "https://www.trwd.com/wp-content/uploads/2024/11/2024-TRWD-Conservation-and-Drought-Contingency-and-Emergency-Water-Management-Plan-Final.pdf",
+        "doc": "TRWD 2024 Water Conservation and Drought Contingency Plan, App. D p. 4: Fort Worth bought 83.48 billion gallons in 2023 (228.7 MGD). TRWD states 80-85% of supply to its main customers comes from Cedar Creek and Richland-Chambers; the even split between those two, and the rest across the West Fork lakes, are estimates."
+      }
     },
     {
       "id": "arlington-city",
@@ -664,15 +671,22 @@
       "owner": "trwd",
       "lat": 32.83,
       "lon": -97.12,
-      "avgMgd": 55,
-      "note": "Arlington's plants draw from Lake Arlington.",
+      "avgMgd": 56.9,
+      "note": "TRWD 2024 plan, App. D p. 4: Arlington bought 20.78 billion gallons in 2023 (56.9 MGD). Arlington's Kubala plant also takes water straight from TRWD's east Texas pipelines; that water is modeled as passing through Lake Arlington.",
       "sources": [
         [
           "arlington",
           1.0
         ]
       ],
-      "label": "above"
+      "label": "above",
+      "basis": {
+        "kind": "published",
+        "year": 2023,
+        "split": "model",
+        "url": "https://www.trwd.com/wp-content/uploads/2024/11/2024-TRWD-Conservation-and-Drought-Contingency-and-Emergency-Water-Management-Plan-Final.pdf",
+        "doc": "TRWD 2024 plan, App. D p. 4: Arlington bought 20.78 billion gallons in 2023 (56.9 MGD). Arlington's Kubala plant also takes water straight from TRWD's east Texas pipelines; that water is modeled as passing through Lake Arlington."
+      }
     },
     {
       "id": "mansfield",
@@ -680,8 +694,8 @@
       "owner": "trwd",
       "lat": 32.52,
       "lon": -97.2,
-      "avgMgd": 45,
-      "note": "Served from the TRWD east Texas pipelines.",
+      "avgMgd": 55.5,
+      "note": "TRWD 2024 plan, App. D p. 4: Trinity River Authority 13.75 and Mansfield 6.50 billion gallons in 2023 (55.5 MGD together). The split between Cedar Creek and Richland-Chambers is an estimate.",
       "sources": [
         [
           "cedar-creek",
@@ -692,7 +706,14 @@
           0.5
         ]
       ],
-      "label": "left"
+      "label": "left",
+      "basis": {
+        "kind": "published",
+        "year": 2023,
+        "split": "model",
+        "url": "https://www.trwd.com/wp-content/uploads/2024/11/2024-TRWD-Conservation-and-Drought-Contingency-and-Emergency-Water-Management-Plan-Final.pdf",
+        "doc": "TRWD 2024 plan, App. D p. 4: Trinity River Authority 13.75 and Mansfield 6.50 billion gallons in 2023 (55.5 MGD together). The split between Cedar Creek and Richland-Chambers is an estimate."
+      }
     },
     {
       "id": "dallas-city",
@@ -700,30 +721,37 @@
       "owner": "dallas",
       "lat": 32.78,
       "lon": -96.8,
-      "avgMgd": 400,
-      "note": "Dallas Water Utilities total production (retail + wholesale). Split across sources is a modeled estimate.",
+      "avgMgd": 422.9,
+      "note": "Dallas 2024 Long Range Water Supply Plan: average-day production 422.9 MGD in 2023 (Table 8-3, p. 8-10). Split across lakes follows Dallas's current supplies by source (Table 5-6, p. 5-16); actual use by lake is not published.",
       "sources": [
         [
-          "lewisville",
-          0.3
+          "grapevine",
+          0.019
         ],
         [
-          "grapevine",
-          0.08
+          "lewisville",
+          0.347
         ],
         [
           "ray-hubbard",
-          0.15
+          0.103
         ],
         [
           "tawakoni",
-          0.32
+          0.314
         ],
         [
           "fork",
-          0.15
+          0.218
         ]
-      ]
+      ],
+      "basis": {
+        "kind": "published",
+        "year": 2023,
+        "split": "supply",
+        "url": "https://dallas.gov/departments/waterutilities/Documents/DWU%20LRWSP%202024_with%20Appendices.pdf",
+        "doc": "Dallas 2024 Long Range Water Supply Plan: average-day production 422.9 MGD in 2023 (Table 8-3, p. 8-10). Split across lakes follows Dallas's current supplies by source (Table 5-6, p. 5-16); actual use by lake is not published."
+      }
     },
     {
       "id": "ntmwd-plants",
@@ -731,39 +759,57 @@
       "owner": "ntmwd",
       "lat": 33.0,
       "lon": -96.68,
-      "avgMgd": 400,
-      "note": "NTMWD treated-water production. Split across sources is a modeled estimate.",
+      "avgMgd": 350.5,
+      "note": "NTMWD FY2024-25 Annual Comprehensive Financial Report, Schedule 11 p. 126: 127.93 billion gallons produced (350.5 MGD). Split follows NTMWD's expected reliable supply by source (Schedule 21 p. 137); Texoma, Chapman, wetland and reuse water reach the plants through Lavon.",
       "sources": [
         [
           "lavon",
-          0.82
+          0.778
+        ],
+        [
+          "tawakoni",
+          0.089
         ],
         [
           "bois-darc",
-          0.18
+          0.133
         ]
       ],
-      "label": "below"
+      "label": "below",
+      "basis": {
+        "kind": "published",
+        "year": 2025,
+        "split": "supply",
+        "url": "https://www.ntmwd.com/Archive.aspx?ADID=588",
+        "doc": "NTMWD FY2024-25 Annual Comprehensive Financial Report, Schedule 11 p. 126: 127.93 billion gallons produced (350.5 MGD). Split follows NTMWD's expected reliable supply by source (Schedule 21 p. 137); Texoma, Chapman, wetland and reuse water reach the plants through Lavon."
+      }
     },
     {
       "id": "denton",
-      "name": "Denton + Upper Trinity",
+      "name": "Denton",
       "owner": "other",
       "lat": 33.25,
       "lon": -97.33,
-      "avgMgd": 50,
-      "note": "Denton and Upper Trinity RWD.",
+      "avgMgd": 17.3,
+      "note": "City of Denton, about 17.26 MGD treated (FY2016, the latest published figure found). Split follows Denton's supplies in the 2026 Region C plan (Table 5E.99). Upper Trinity RWD buys mostly from Dallas, which is already in Dallas's total.",
       "sources": [
         [
-          "lewisville",
-          0.5
+          "ray-roberts",
+          0.78
         ],
         [
-          "ray-roberts",
-          0.5
+          "lewisville",
+          0.22
         ]
       ],
-      "label": "left"
+      "label": "left",
+      "basis": {
+        "kind": "published",
+        "year": 2016,
+        "split": "supply",
+        "url": "https://www.twdb.texas.gov/waterplanning/rwp/plans/2026/C/RegionC_2026_RWP_VolumeI.pdf",
+        "doc": "City of Denton, about 17.26 MGD treated (FY2016, the latest published figure found). Split follows Denton's supplies in the 2026 Region C plan (Table 5E.99). Upper Trinity RWD buys mostly from Dallas, which is already in Dallas's total."
+      }
     },
     {
       "id": "irving",
@@ -771,14 +817,21 @@
       "owner": "other",
       "lat": 32.86,
       "lon": -96.96,
-      "avgMgd": 30,
-      "note": "Irving treats its Chapman water after it reaches Lewisville.",
+      "avgMgd": 33.2,
+      "note": "Irving 2025 Water Quality Report: just over 12.1 billion gallons used (33.2 MGD). About 88.5% is Irving's own Chapman water, delivered into Lewisville (2026 Region C plan, Table 5E.77); the rest is bought from Dallas and already counted in Dallas's total.",
       "sources": [
         [
           "lewisville",
-          1.0
+          0.885
         ]
-      ]
+      ],
+      "basis": {
+        "kind": "published",
+        "year": 2025,
+        "split": "supply",
+        "url": "https://irvingtx.gov/corecode/storage/uber_resource/uploaded_pdfs/2025-Water-Quality-Report_1780067188.pdf",
+        "doc": "Irving 2025 Water Quality Report: just over 12.1 billion gallons used (33.2 MGD). About 88.5% is Irving's own Chapman water, delivered into Lewisville (2026 Region C plan, Table 5E.77); the rest is bought from Dallas and already counted in Dallas's total."
+      }
     },
     {
       "id": "joe-pool-users",
@@ -815,30 +868,50 @@
     {
       "from": "texoma",
       "to": "lavon",
-      "avgMgd": 70,
+      "avgMgd": 52.8,
       "owner": "ntmwd",
-      "name": "Texoma pipeline to Lavon (via Sister Grove Creek)"
+      "name": "Texoma pipeline to Lavon (via Sister Grove Creek)",
+      "basis": {
+        "kind": "derived",
+        "url": "https://www.ntmwd.com/Archive.aspx?ADID=588",
+        "doc": "NTMWD reliable supply from Texoma, 63.6 MGD (ACFR Schedule 21), scaled to FY25 production."
+      }
     },
     {
       "from": "jim-chapman",
       "to": "lavon",
-      "avgMgd": 40,
+      "avgMgd": 31.1,
       "owner": "ntmwd",
-      "name": "Chapman pipeline to Lavon"
+      "name": "Chapman pipeline to Lavon",
+      "basis": {
+        "kind": "derived",
+        "url": "https://www.ntmwd.com/Archive.aspx?ADID=588",
+        "doc": "NTMWD reliable supply from Chapman, 37.5 MGD (ACFR Schedule 21), scaled to FY25 production."
+      }
     },
     {
       "from": "jim-chapman",
       "to": "lewisville",
-      "avgMgd": 20,
+      "avgMgd": 29.4,
       "owner": "other",
-      "name": "Irving's Chapman pipeline to Lewisville"
+      "name": "Irving's Chapman pipeline to Lewisville",
+      "basis": {
+        "kind": "derived",
+        "url": "https://irvingtx.gov/corecode/storage/uber_resource/uploaded_pdfs/2025-Water-Quality-Report_1780067188.pdf",
+        "doc": "Irving's use (2025 Water Quality Report) times its Chapman share (2026 Region C plan)."
+      }
     },
     {
       "from": "wetland",
       "to": "lavon",
-      "avgMgd": 60,
+      "avgMgd": 75.5,
       "owner": "ntmwd",
-      "name": "East Fork wetland reuse to Lavon"
+      "name": "East Fork wetland reuse to Lavon",
+      "basis": {
+        "kind": "derived",
+        "url": "https://www.ntmwd.com/Archive.aspx?ADID=588",
+        "doc": "NTMWD East Fork and Main Stem Trinity supplies, 91.0 MGD together (ACFR Schedule 21), scaled to FY25 production."
+      }
     },
     {
       "from": "palestine",

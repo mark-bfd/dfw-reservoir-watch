@@ -145,6 +145,7 @@
   @media (max-width: 760px) { .district { grid-template-columns: 1fr; } nav.tabs { overflow-x: auto; }
     .row { grid-template-columns: 18px 150px 1fr 60px 90px; } .row .spark { display: none; } }
   .tag.pub { color: #7ee0a1; border-color: #2f8f6380; text-decoration: none; }
+  .tag.der { color: #e8c766; border-color: #9c7a1f80; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -160,7 +161,7 @@
   <a href="#rankings"><b>4</b>Lake Watch</a>
 </nav>
 <main>
-  <div class="note" style="margin:14px 0 4px">Lake levels and river flows are measured (Texas Water Development Board, USGS). Pipeline deliveries and city use are <b>estimates from a model</b>, not utility data. Updated every 3 hours. Click a supplier row to focus the page on it; click the DFW Region row to show everything again.</div>
+  <div class="note" style="margin:14px 0 4px">Lake levels and river flows are measured (Texas Water Development Board, USGS). City use totals come from each utility's <b>published annual reports</b>; how that use splits across lakes, and pipeline flows, are <b>estimates</b> built on the utilities' published supply plans. Updated every 3 hours. Click a supplier row to focus the page on it; click the DFW Region row to show everything again.</div>
 
   <section id="listings">
     <h2>1 · Reservoir listings by water supplier</h2>
@@ -700,8 +701,10 @@ function openDetail(id) {
 }
 // Where a draw or pipeline figure comes from: a published document (linked) or the model.
 function basisTag(b, fallback) {
-  if (b?.kind !== 'published') return `<span class="tag">${fallback}</span>`;
-  return `<a class="tag pub" href="${esc(b.url)}" target="_blank" rel="noopener" title="${esc(b.doc)}">published ${esc(String(b.year))}</a>`;
+  if (!b) return `<span class="tag">${fallback}</span>`;
+  const label = b.kind === 'published' ? `published ${b.year}${b.split === 'model' || b.split === 'statement' ? ' · split estimated' : b.split === 'supply' ? ' · split by supply' : ''}`
+    : 'from supply plan';
+  return `<a class="tag ${b.kind === 'published' ? 'pub' : 'der'}" href="${esc(b.url)}" target="_blank" rel="noopener" title="${esc(b.doc)}">${label}</a>`;
 }
 function closeDrawer() { $('#drawer').classList.remove('open'); openId = null; }
 $('#close').onclick = closeDrawer;
@@ -732,8 +735,10 @@ function renderFoot() {
     (<a href="https://www.waterdatafortexas.org/reservoirs/statewide" target="_blank" rel="noopener">waterdatafortexas.org</a>). River flows are USGS daily means, averaged over ${D.window} days;
     "normal" is the middle half (25th to 75th percentile) of that gage's flows on this calendar date. Percent full is conservation storage divided by conservation capacity.
     Lake Texoma is shown but left out of the regional totals because of its size and shared use.</p>
-    <p><b>What is estimated.</b> Pipeline deliveries and city draws are not published in real time. They are modeled from typical annual demand × a ${D.month} seasonal factor (${D.seasonalFactor}),
-    split across each utility's sources. Evaporation uses typical North Texas monthly lake evaporation (${D.evapFtPerDay} ft/day this month).
+    <p><b>What is published and what is estimated.</b> No utility publishes daily withdrawals by lake. Each city's demand starts from its latest published annual total
+    (Dallas 2023, TRWD customers 2023, NTMWD FY2025, Irving 2025, Denton 2016), times a ${D.month} seasonal factor (${D.seasonalFactor}).
+    The split across lakes follows each utility's published supply by source, or a published share where that is all there is; every draw in a lake's panel
+    is tagged with its source and links to the document. Pipeline flows into Lavon and Lewisville are sized from published supply; the TRWD pipelines into Lake Arlington are estimates. Evaporation uses typical North Texas monthly lake evaporation (${D.evapFtPerDay} ft/day this month).
     "Unexplained" is what is left over in each lake's balance. Contact details and service areas come from each supplier's own website; ownership notes are summaries.</p>`;
 }
 
