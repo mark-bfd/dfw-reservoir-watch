@@ -58,6 +58,7 @@
   .d-lakes h4, .d-about h4 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--dim); font-weight: 600; }
   .lake-item { display: grid; grid-template-columns: 1fr 90px 46px; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
   .lake-item:hover { background: #ffffff0a; }
+  .own-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
   .mini { height: 9px; border-radius: 5px; background: #0a1826; border: 1px solid var(--line); overflow: hidden; }
   .mini i { display: block; height: 100%; }
   .lake-item .p { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -143,6 +144,7 @@
   @media (max-width: 1200px) { .district { grid-template-columns: 180px 1fr; } }
   @media (max-width: 760px) { .district { grid-template-columns: 1fr; } nav.tabs { overflow-x: auto; }
     .row { grid-template-columns: 18px 150px 1fr 60px 90px; } .row .spark { display: none; } }
+  .tag.pub { color: #7ee0a1; border-color: #2f8f6380; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -249,10 +251,11 @@ function sparkline(series, w = 110, h = 26, color = '#7fd3ff') {
 
 /* ---------- 1. Reservoir listings ---------- */
 function lakeList(lakes) {
-  return lakes.sort((a, b) => b.capacity - a.capacity).map(r => `
+  // Fullest first. Bar and number share the level colors; the dot is the owner.
+  return [...lakes].sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1)).map(r => `
     <div class="lake-item" data-opens="${r.id}" title="${esc(r.name)}: ${fmt(r.cons)} of ${fmt(r.capacity)} acre-feet">
-      <span>${esc(r.name)}${r.excludeFromTotals ? ' <span class="tag">not in totals</span>' : ''}</span>
-      <div class="mini"><i style="width:${Math.min(100, r.pct)}%;background:${OWN[r.owner]}"></i></div>
+      <span><i class="own-dot" style="background:${OWN[r.owner]}" title="${esc(D.owners[r.owner]?.short || '')}"></i>${esc(r.name)}${r.excludeFromTotals ? ' <span class="tag">not in totals</span>' : ''}</span>
+      <div class="mini"><i style="width:${Math.min(100, r.pct)}%;background:${statusColor(r.pct)}"></i></div>
       <span class="p" style="color:${statusColor(r.pct)}">${Math.round(r.pct)}%</span>
     </div>`).join('');
 }
@@ -686,14 +689,19 @@ function openDetail(id) {
         ${b.inParts.map(p => `<tr><td>In · ${esc(p.name)}</td><td class="num">${fmt(p.cfs)} cfs</td></tr>`).join('')}
         ${b.outParts.map(p => `<tr><td>${p.sign > 0 ? 'Out' : 'Less'} · ${esc(p.name)}</td><td class="num">${fmt(p.cfs)} cfs</td></tr>`).join('')}
         ${[...b.inMissing, ...b.outMissing].map(s => `<tr><td style="color:var(--dim)">Gage ${s}: no recent data</td><td></td></tr>`).join('')}
-        ${b.draws.map(d => `<tr><td>Draw · ${esc(d.to)} <span class="tag">modeled</span></td><td class="num">${fmt(d.mgd, 1)} MGD</td></tr>`).join('')}
-        ${b.transfersIn.map(t => `<tr><td>Pipeline in · ${esc(t.name)} <span class="tag">typical</span></td><td class="num">${fmt(t.mgd)} MGD</td></tr>`).join('')}
-        ${b.transfersOut.map(t => `<tr><td>Pipeline out · ${esc(t.name)} <span class="tag">${t.mgd ? 'typical' : 'planned'}</span></td><td class="num">${fmt(t.mgd)} MGD</td></tr>`).join('')}
+        ${b.draws.map(d => `<tr><td>Draw · ${esc(d.to)} ${basisTag(d.basis, 'modeled')}</td><td class="num">${fmt(d.mgd, 1)} MGD</td></tr>`).join('')}
+        ${b.transfersIn.map(t => `<tr><td>Pipeline in · ${esc(t.name)} ${basisTag(t.basis, 'typical')}</td><td class="num">${fmt(t.mgd)} MGD</td></tr>`).join('')}
+        ${b.transfersOut.map(t => `<tr><td>Pipeline out · ${esc(t.name)} ${basisTag(t.basis, t.mgd ? 'typical' : 'planned')}</td><td class="num">${fmt(t.mgd)} MGD</td></tr>`).join('')}
         <tr><td>Evaporation · ${fmt(r.area)} acres × ${D.evapFtPerDay} ft/day (${D.month})</td><td class="num">${fmt(b.evap)} ac-ft/day</td></tr>
       </table>`;
   }
   $('#detail').innerHTML = html;
   $('#drawer').classList.add('open');
+}
+// Where a draw or pipeline figure comes from: a published document (linked) or the model.
+function basisTag(b, fallback) {
+  if (b?.kind !== 'published') return `<span class="tag">${fallback}</span>`;
+  return `<a class="tag pub" href="${esc(b.url)}" target="_blank" rel="noopener" title="${esc(b.doc)}">published ${esc(String(b.year))}</a>`;
 }
 function closeDrawer() { $('#drawer').classList.remove('open'); openId = null; }
 $('#close').onclick = closeDrawer;
