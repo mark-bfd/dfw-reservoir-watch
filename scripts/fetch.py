@@ -9,6 +9,7 @@ import calendar
 import csv
 import io
 import json
+import re
 import sys
 import time
 import urllib.request
@@ -44,7 +45,7 @@ def get(url: str, timeout: int = 60, tries: int = 3) -> str:
     raise RuntimeError(f"{url}: {last}")
 
 
-def fetch_reservoir(slug: str) -> tuple[list[dict], str]:
+def fetch_reservoir(slug: str) -> tuple[list[dict], str, float | None]:
     """Return 30 daily rows for one reservoir. Falls back to the last good copy."""
     cache = CACHE / f"{slug}.csv"
     try:
@@ -53,8 +54,11 @@ def fetch_reservoir(slug: str) -> tuple[list[dict], str]:
         status = "live"
     except Exception as e:
         if not cache.exists():
-            return [], f"error: {e}"
+            return [], f"error: {e}", None
         text, status = cache.read_text(encoding="utf-8"), "cached"
+    # Full (conservation) pool elevation is stated in the file header, e.g. "#     322.0 feet above NGVD29"
+    m = re.search(r"Conservation pool elevation\(s\) used:\s*\n#\s*([\d.]+)", text)
+    pool = float(m.group(1)) if m else None
     body = "\n".join(l for l in text.splitlines() if l and not l.startswith("#"))
     rows = []
     for r in csv.DictReader(io.StringIO(body)):
@@ -71,7 +75,7 @@ def fetch_reservoir(slug: str) -> tuple[list[dict], str]:
             })
         except (KeyError, ValueError):
             continue  # TWDB leaves blanks on days with no reading
-    return rows, status
+    return rows, status, pool
 
 
 def fetch_gages(sites: list[str]) -> dict[str, dict]:
@@ -101,6 +105,43 @@ def fetch_gages(sites: list[str]) -> dict[str, dict]:
         s["latestDate"] = ser[-1][0] if ser else None
         tail = [q for _, q in ser[-WINDOW:]]
         s["avg7"] = sum(tail) / len(tail) if tail else None
+    return out
+
+
+STAT_URL = ("https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites={sites}"
+            "&statReportType=daily&statTypeCd=median,p25,p75&parameterCd=00060")
+
+
+def fetch_normals(sites: list[str], day: date) -> dict[str, dict]:
+    """Long-term 25th/50th/75th percentile flow for this calendar day, per site.
+    The statistics change once a day, so they are cached by date."""
+    cache = CACHE / f"normals-{day.isoformat()}.json"
+    if cache.exists():
+        return json.loads(cache.read_text(encoding="utf-8"))
+    out: dict[str, dict] = {}
+    for i in range(0, len(sites), 10):  # the stat service takes small batches best
+        try:
+            text = get(STAT_URL.format(sites=",".join(sites[i:i + 10])), timeout=90)
+        except Exception:
+            continue
+        rows = [l.split("\t") for l in text.splitlines() if l and not l.startswith("#")]
+        if len(rows) < 3:
+            continue
+        head = rows[0]
+        col = {k: head.index(k) for k in ("site_no", "month_nu", "day_nu", "count_nu", "p25_va", "p50_va", "p75_va")}
+        for r in rows[2:]:
+            try:
+                if int(r[col["month_nu"]]) != day.month or int(r[col["day_nu"]]) != day.day:
+                    continue
+                site, n = r[col["site_no"]], int(r[col["count_nu"]])
+                if site in out and out[site]["years"] >= n:
+                    continue  # keep the longest record when a site has several series
+                out[site] = {"p25": float(r[col["p25_va"]]), "p50": float(r[col["p50_va"]]),
+                             "p75": float(r[col["p75_va"]]), "years": n}
+            except (ValueError, IndexError):
+                continue
+    if out:
+        cache.write_text(json.dumps(out), encoding="utf-8")
     return out
 
 
@@ -136,6 +177,12 @@ def main() -> int:
     for rv in cfg["rivers"]:
         sites.update(p[3] for p in rv["points"] if p[0] == "pt" and p[3])
     gages = fetch_gages(sorted(sites))
+    normals = fetch_normals(sorted(gages), today)
+    for site, g in gages.items():
+        n = normals.get(site)
+        if n:
+            g["normal"] = n
+            g["pctNormal"] = round(100 * g["avg7"] / n["p50"]) if g.get("avg7") is not None and n["p50"] > 0 else None
 
     # Modeled draws: customer demand (seasonally adjusted) split across sources.
     draws: dict[str, list] = {rid: [] for rid in res_ids}
@@ -156,11 +203,12 @@ def main() -> int:
 
     reservoirs = []
     for r in cfg["reservoirs"]:
-        rows, status = fetched[r["id"]]
+        rows, status, pool = fetched[r["id"]]
         item = {k: r[k] for k in ("id", "name", "owner", "lat", "lon", "rights")}
         item["label"] = r.get("label", "below")
         item["excludeFromTotals"] = r.get("excludeFromTotals", False)
         item["status"] = status
+        item["fullPool"] = pool
         if not rows:
             reservoirs.append(item)
             continue

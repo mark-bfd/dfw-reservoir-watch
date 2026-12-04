@@ -11,8 +11,10 @@
     --trwd: #3ddc84; --dallas: #ff7a45; --ntmwd: #c77dff; --other: #b8c1cc;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body { margin: 0; background: radial-gradient(1200px 700px at 70% -10%, #12324d 0%, var(--bg) 60%); color: var(--text);
          font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--water1); }
   header { display: flex; align-items: baseline; gap: 18px; padding: 18px 28px 6px; flex-wrap: wrap; }
   header h1 { margin: 0; font-size: 24px; letter-spacing: .3px; }
   header h1 span { color: var(--water1); }
@@ -20,38 +22,72 @@
   header button { margin-left: auto; background: var(--panel2); color: var(--text); border: 1px solid var(--line);
                   border-radius: 8px; padding: 6px 14px; cursor: pointer; font: inherit; }
   header button:hover { border-color: var(--water1); }
+
+  /* tabs */
+  nav.tabs { position: sticky; top: 0; z-index: 15; display: flex; gap: 6px; padding: 8px 28px; background: #07131fe8;
+             backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav.tabs a { text-decoration: none; color: var(--dim); padding: 7px 14px; border-radius: 8px; border: 1px solid transparent; font-weight: 600; white-space: nowrap; }
+  nav.tabs a b { color: var(--water1); margin-right: 6px; }
+  nav.tabs a:hover { color: var(--text); border-color: var(--line); }
+  nav.tabs a.on { color: var(--text); background: var(--panel2); border-color: var(--water1); }
   main { padding: 0 28px 40px; }
+  section { scroll-margin-top: 62px; }
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.6px; color: var(--dim); margin: 26px 0 10px; font-weight: 600; }
   .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 14px; }
+  .note { background: #12324d55; border-left: 3px solid var(--water1); padding: 8px 12px; border-radius: 6px; color: #d3e3f0; }
+  .up { color: #7ee0a1; } .down { color: #ff9b8a; }
+  .tag { display: inline-block; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); margin-left: 6px; }
 
-  /* hero */
-  .hero { display: grid; grid-template-columns: minmax(300px, 1.1fr) 3fr; gap: 16px; }
-  .region { padding: 18px; display: flex; gap: 18px; align-items: center; }
-  .region .stats div { margin: 4px 0; color: var(--dim); }
-  .region .stats b { color: var(--text); font-size: 15px; }
-  .big { font-size: 44px; font-weight: 700; line-height: 1; }
-  .owners { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .owner { padding: 14px; display: flex; gap: 12px; align-items: center; cursor: pointer; transition: border-color .2s; }
-  .owner:hover, .owner.active { border-color: var(--oc); }
-  .owner .nm { font-weight: 600; color: var(--oc); }
-  .owner .pct { font-size: 26px; font-weight: 700; }
-  .owner .sub { color: var(--dim); font-size: 12px; }
+  /* 1 - reservoir listings: one row per district */
+  .district { display: grid; grid-template-columns: 230px 230px minmax(220px, 1fr) minmax(280px, 1.3fr); gap: 22px; padding: 16px 20px;
+              margin-bottom: 12px; cursor: pointer; border-left: 5px solid var(--oc); transition: box-shadow .2s, opacity .2s; }
+  .district:hover { box-shadow: 0 0 0 1px var(--oc) inset; }
+  .district.active { box-shadow: 0 0 0 2px var(--oc) inset, 0 6px 30px #0006; }
+  .district.faded { opacity: .45; }
+  .d-tank { display: flex; align-items: flex-start; justify-content: center; padding-top: 4px; }
+  .party.compact { padding: 4px 0; } .party.compact span { display: inline; } .party.compact b { display: inline; margin-right: 8px; }
+  .parties-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .d-stats .nm { font-size: 18px; font-weight: 700; color: var(--oc); line-height: 1.2; }
+  .d-stats .full { font-size: 12px; color: var(--dim); margin-bottom: 6px; }
+  .d-stats .pct { font-size: 40px; font-weight: 700; line-height: 1.05; }
+  .d-stats div.s { color: var(--dim); margin: 3px 0; font-size: 13px; }
+  .d-stats div.s b { color: var(--text); }
+  .share { height: 8px; border-radius: 4px; background: #0a1826; border: 1px solid var(--line); margin: 6px 0 2px; overflow: hidden; }
+  .share i { display: block; height: 100%; background: var(--oc); }
+  .d-lakes h4, .d-about h4 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--dim); font-weight: 600; }
+  .lake-item { display: grid; grid-template-columns: 1fr 90px 46px; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  .lake-item:hover { background: #ffffff0a; }
+  .mini { height: 9px; border-radius: 5px; background: #0a1826; border: 1px solid var(--line); overflow: hidden; }
+  .mini i { display: block; height: 100%; }
+  .lake-item .p { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .d-about { font-size: 13px; }
+  .d-about .pop { color: #c9d6e2; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 6px; }
+  .chips span { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: #ffffff0a; border: 1px solid #ffffff14; }
+  .chips.county span { border-color: color-mix(in srgb, var(--oc) 45%, transparent); }
+  .cnote { color: var(--dim); font-size: 12px; margin-bottom: 8px; }
+  .party { padding: 6px 0; border-top: 1px solid #ffffff10; }
+  .party b { display: block; }
+  .party span { color: var(--dim); font-size: 12px; display: block; }
 
-  /* pulse */
-  .pulse { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
-  .gauge { padding: 10px 12px; }
-  .gauge .g-nm { color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .gauge .g-v { font-size: 20px; font-weight: 700; }
-  .gauge .g-v small { font-size: 12px; color: var(--dim); font-weight: 400; }
+  /* 2 - river pulse */
+  .ribbon-card { padding: 10px 14px 4px; }
+  #ribbon { width: 100%; height: auto; display: block; }
+  .rib-flow { fill: none; stroke: #e8f7ff; stroke-linecap: round; stroke-dasharray: 2 16; animation: flow linear infinite; opacity: .55; }
+  .dials { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
+  .dial { padding: 10px 12px 8px; text-align: center; }
+  .dial .g-nm { color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dial .g-v { font-size: 19px; font-weight: 700; margin-top: -4px; }
+  .dial .g-v small { font-size: 12px; color: var(--dim); font-weight: 400; }
+  .dial .g-s { font-size: 12px; }
 
-  /* map */
+  /* 3 - map */
   .mapwrap { position: relative; padding: 8px; }
   .legend { display: flex; gap: 18px; flex-wrap: wrap; padding: 6px 10px 2px; color: var(--dim); font-size: 12px; align-items: center; }
   .legend svg { vertical-align: middle; }
   .chip { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; user-select: none; }
   .chip.on { border-color: var(--water1); color: var(--text); }
   #map { width: 100%; height: auto; display: block; }
-  /* rivers are deliberately quiet slate so owner colors carry the map */
   .river { fill: none; stroke: #3b5061; stroke-linecap: round; opacity: .9; }
   .river.flow { stroke: #a9bccb; stroke-dasharray: 1.5 11; animation: flow linear infinite; opacity: .55; }
   .river.unknown { stroke: #2a3a48; stroke-dasharray: 2 5; }
@@ -67,15 +103,15 @@
   @keyframes wave { from { transform: translateX(0); } to { transform: translateX(var(--wl)); } }
   .city rect { fill: #0b1a28; stroke-width: 1.5; }
   .gdot { fill: #8ea4b8; stroke: #07131f; stroke-width: 1; cursor: crosshair; }
-  .dim-out { opacity: .15; transition: opacity .3s; }
+  .dim-out { opacity: .12; transition: opacity .3s; }
   .tip { position: fixed; pointer-events: none; background: #0b1a28f2; border: 1px solid var(--line); border-radius: 10px;
-         padding: 9px 12px; font-size: 12.5px; max-width: 320px; z-index: 20; display: none; box-shadow: 0 8px 30px #0008; }
+         padding: 9px 12px; font-size: 12.5px; max-width: 320px; z-index: 40; display: none; box-shadow: 0 8px 30px #0008; }
   .tip b { font-size: 13.5px; }
 
-  /* ranking */
+  /* 4 - ranking */
   .rank { padding: 6px 14px; }
   .row { display: grid; grid-template-columns: 22px 210px 1fr 70px 120px 90px; gap: 12px; align-items: center;
-         padding: 7px 0; border-bottom: 1px solid #ffffff0d; cursor: pointer; }
+         padding: 7px 0; border-bottom: 1px solid #ffffff0d; cursor: pointer; transition: opacity .3s; }
   .row:last-child { border-bottom: 0; }
   .row:hover { background: #ffffff06; }
   .dot { width: 10px; height: 10px; border-radius: 50%; }
@@ -85,10 +121,9 @@
   .bar i.low { background: linear-gradient(90deg, #8d3a2e, var(--low)); }
   .bar u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #ffffff55; text-decoration: none; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
-  .up { color: #7ee0a1; } .down { color: #ff9b8a; }
 
   /* drawer */
-  .drawer { position: fixed; top: 0; right: 0; height: 100vh; width: min(520px, 100vw); background: #0a1826; border-left: 1px solid var(--line);
+  .drawer { position: fixed; top: 0; right: 0; height: 100vh; width: min(540px, 100vw); background: #0a1826; border-left: 1px solid var(--line);
             transform: translateX(105%); transition: transform .3s ease; z-index: 30; overflow-y: auto; padding: 20px 22px 40px; box-shadow: -20px 0 60px #0009; }
   .drawer.open { transform: none; }
   .drawer .x { position: absolute; top: 14px; right: 16px; background: none; border: 0; color: var(--dim); font-size: 24px; cursor: pointer; }
@@ -101,11 +136,9 @@
   .drawer table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
   .drawer td { padding: 4px 0; border-bottom: 1px solid #ffffff0d; }
   .drawer td.num { white-space: nowrap; padding-left: 10px; }
-  .note { background: #12324d55; border-left: 3px solid var(--water1); padding: 8px 12px; border-radius: 6px; color: #d3e3f0; }
-  .tag { display: inline-block; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); margin-left: 6px; }
   footer { color: var(--dim); font-size: 12px; padding: 0 28px 30px; max-width: 1100px; }
-  footer a { color: var(--water1); }
-  @media (max-width: 1100px) { .hero { grid-template-columns: 1fr; } .owners { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 1200px) { .district { grid-template-columns: 180px 1fr; } }
+  @media (max-width: 760px) { .district { grid-template-columns: 1fr; } nav.tabs { overflow-x: auto; }
     .row { grid-template-columns: 18px 150px 1fr 60px 90px; } .row .spark { display: none; } }
 </style>
 </head>
@@ -115,46 +148,60 @@
   <div class="asof" id="asof">Loading…</div>
   <button id="refresh" title="Pull fresh data from TWDB and USGS">Refresh data</button>
 </header>
+<nav class="tabs" id="tabs">
+  <a href="#listings"><b>1</b>Reservoir Listings</a>
+  <a href="#pulse"><b>2</b>River Pulse</a>
+  <a href="#system"><b>3</b>The System</a>
+  <a href="#rankings"><b>4</b>Full to Empty</a>
+</nav>
 <main>
-  <div class="note" style="margin:6px 0 14px">Lake levels and river flows are measured (Texas Water Development Board, USGS). Pipeline deliveries and city use are <b>estimates from a model</b>, not utility data. Updated every 3 hours.</div>
-  <section class="hero">
-    <div class="card region" id="region"></div>
-    <div class="owners" id="owners"></div>
+  <div class="note" style="margin:14px 0 4px">Lake levels and river flows are measured (Texas Water Development Board, USGS). Pipeline deliveries and city use are <b>estimates from a model</b>, not utility data. Updated every 3 hours. Click a supplier row to focus the page on it; click the DFW Region row to show everything again.</div>
+
+  <section id="listings">
+    <h2>1 · Reservoir listings by water supplier</h2>
+    <div id="districts"></div>
   </section>
 
-  <h2>River pulse · gaged flow, 7-day average</h2>
-  <div class="pulse" id="pulse"></div>
+  <section id="pulse">
+    <h2>2 · River pulse · flow today against normal for this date</h2>
+    <div class="card ribbon-card"><div class="cnote" style="margin:4px 0 0">The Trinity, from the top of the West Fork to Trinidad. Band thickness = flow (7-day average); tributaries join from the side. Below Dallas, much of the flow is treated wastewater returned by the cities.</div><svg id="ribbon"></svg></div>
+    <div class="dials" id="dials"></div>
+  </section>
 
-  <h2>The system · who owns what, and where the water moves</h2>
-  <div class="card mapwrap">
-    <div class="legend" id="legend"></div>
-    <svg id="map"></svg>
-  </div>
+  <section id="system">
+    <h2>3 · The system · who owns what, and where the water moves</h2>
+    <div class="card mapwrap">
+      <div class="legend" id="legend"></div>
+      <svg id="map"></svg>
+    </div>
+  </section>
 
-  <h2>Full to empty</h2>
-  <div class="card rank" id="rank"></div>
+  <section id="rankings">
+    <h2>4 · Full to empty</h2>
+    <div class="card rank" id="rank"></div>
+  </section>
 </main>
 <footer id="foot"></footer>
 <div class="tip" id="tip"></div>
 <aside class="drawer" id="drawer"><button class="x" id="close" aria-label="Close">×</button><div id="detail"></div></aside>
 
 <script>
-const AF_GAL = 325851, MGD_AFD = 3.06889, CFS_AFD = 1.98347;
+const AF_GAL = 325851, MGD_AFD = 3.06889, CFS_AFD = 1.98347, CFS_MGD = 0.646317;
 const OWN = { trwd: '#3ddc84', dallas: '#ff7a45', ntmwd: '#c77dff', other: '#b8c1cc' };
-/* Blend a hex color toward white (t > 0) or black (t < 0). */
-function shade(hex, t) {
-  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255];
-  return '#' + c.map(v => Math.round(t >= 0 ? v + (255 - v) * t : v * (1 + t)).toString(16).padStart(2, '0')).join('');
-}
 const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fmt = (n, d = 0) => n == null ? '–' : Number(n).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
 const status = p => p >= 80 ? 'good' : p >= 60 ? 'watch' : 'low';
 const statusColor = p => ({ good: 'var(--good)', watch: 'var(--watch)', low: 'var(--low)' })[status(p)];
 const signed = (n, d = 1, unit = '') => n == null ? '–' : `<span class="${n >= 0 ? 'up' : 'down'}">${n >= 0 ? '▲' : '▼'} ${fmt(Math.abs(n), d)}${unit}</span>`;
 const svgEl = (tag, attrs = {}, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
-let D, filterOwner = null, layers = { rivers: true, pipes: true, gages: true };
-let uid = 0;
+const shortDate = s => new Date(s + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+function shade(hex, t) {
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255];
+  return '#' + c.map(v => Math.round(t >= 0 ? v + (255 - v) * t : v * (1 + t)).toString(16).padStart(2, '0')).join('');
+}
+let D, filterOwner = null, layers = { rivers: true, pipes: true, gages: true }, uid = 0;
 
 function duration(span) {
   if (span == null) return '–';
@@ -163,26 +210,25 @@ function duration(span) {
   return `${(span / 365).toFixed(1)} years`;
 }
 
-/* A round tank filled to pct with an animated wave surface. */
+/* A round tank filled to pct with an animated wave surface; water takes opts.fill. */
 function tank(parent, cx, cy, r, pct, ring, opts = {}) {
   const id = 'c' + (uid++);
   const g = svgEl('g', {}, parent);
-  const cp = svgEl('clipPath', { id }, svgEl('defs', {}, g));
+  const defs = svgEl('defs', {}, g);
+  const cp = svgEl('clipPath', { id }, defs);
   svgEl('circle', { cx, cy, r: r - 1 }, cp);
   svgEl('circle', { cx, cy, r, fill: '#06121d' }, g);
   const level = cy + r - 2 * r * Math.min(pct, 100) / 100;
   const inner = svgEl('g', { 'clip-path': `url(#${id})` }, g);
-  const amp = Math.max(1.2, r * 0.07), wl = Math.max(14, r * 0.9);
+  const amp = Math.max(1.2, r * 0.06), wl = Math.max(14, r * 0.9);
   let d = `M ${cx - r - 2 * wl} ${level}`;
   for (let x = cx - r - 2 * wl; x < cx + r + 2 * wl; x += wl) d += ` q ${wl / 4} ${-amp} ${wl / 2} 0 t ${wl / 2} 0`;
   d += ` V ${cy + r + 2} H ${cx - r - 2 * wl} Z`;
-  const gradId = 'w' + id;
-  const grad = svgEl('linearGradient', { id: gradId, x1: 0, y1: 0, x2: 0, y2: 1 }, g.querySelector('defs'));
-  // water takes the owner's color (opts.fill); the region tank stays neutral blue
+  const grad = svgEl('linearGradient', { id: 'w' + id, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
   const base = opts.fill || '#3d9be0';
   svgEl('stop', { offset: '0%', 'stop-color': shade(base, 0.25) }, grad);
   svgEl('stop', { offset: '100%', 'stop-color': shade(base, -0.45) }, grad);
-  const w = svgEl('path', { d, fill: `url(#${gradId})`, class: 'wave' }, inner);
+  const w = svgEl('path', { d, fill: `url(#w${id})`, class: 'wave' }, inner);
   w.style.setProperty('--wl', `${wl}px`);
   w.style.animationDuration = `${3 + Math.random() * 3}s`;
   svgEl('circle', { cx, cy, r, fill: 'none', stroke: ring, 'stroke-width': opts.ringW || 3, class: 'ring' }, g);
@@ -197,59 +243,200 @@ function sparkline(series, w = 110, h = 26, color = '#7fd3ff') {
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6"/></svg>`;
 }
 
-function renderHero() {
-  const R = D.region, yrs = R.cons / (R.demandMgd * MGD_AFD * 365);
-  const host = $('#region'); host.innerHTML = '';
-  const s = svgEl('svg', { width: 150, height: 150, viewBox: '0 0 150 150' }, host);
-  tank(s, 75, 75, 70, R.pct, '#5cc4ff', { ringW: 4 });
-  svgEl('text', { x: 75, y: 82, 'text-anchor': 'middle', fill: '#fff', 'font-size': 30, 'font-weight': 700,
-    style: 'paint-order:stroke;stroke:#07131f;stroke-width:4px' }, s).textContent = `${R.pct}%`;
-  host.insertAdjacentHTML('beforeend', `<div class="stats">
-    <div style="font-size:13px;text-transform:uppercase;letter-spacing:1.4px">DFW region, ${R.count} lakes</div>
-    <div><b>${fmt(R.cons / 1e6, 2)} million</b> acre-feet stored of ${fmt(R.capacity / 1e6, 2)} million</div>
-    <div><b>${fmt(R.cons * AF_GAL / 1e12, 2)} trillion</b> gallons</div>
-    <div>30 days: ${signed(R.chg30pct, 1, ' pts')}</div>
-    <div>Today's use: <b>${fmt(R.demandMgd)} MGD</b> (${D.month} estimate)</div>
-    <div title="Storage divided by today's use. Ignores rain and evaporation.">Stored water = <b>${yrs.toFixed(1)} years</b> of today's use</div>
-  </div>`);
+/* ---------- 1. Reservoir listings ---------- */
+function lakeList(lakes) {
+  return lakes.sort((a, b) => b.capacity - a.capacity).map(r => `
+    <div class="lake-item" data-opens="${r.id}" title="${esc(r.name)}: ${fmt(r.cons)} of ${fmt(r.capacity)} acre-feet">
+      <span>${esc(r.name)}${r.excludeFromTotals ? ' <span class="tag">not in totals</span>' : ''}</span>
+      <div class="mini"><i style="width:${Math.min(100, r.pct)}%;background:${OWN[r.owner]}"></i></div>
+      <span class="p" style="color:${statusColor(r.pct)}">${Math.round(r.pct)}%</span>
+    </div>`).join('');
+}
 
-  const ow = $('#owners'); ow.innerHTML = '';
+function aboutBlock(a, extraParties = [], compact = false) {
+  if (!a) return '';
+  const parties = [...(a.parties || []), ...extraParties];
+  return `${a.population ? `<div class="pop">${esc(a.population)}</div>` : ''}
+    <h4>Cities served</h4><div class="chips">${a.cities.map(c => `<span>${esc(c)}</span>`).join('')}</div>
+    ${a.citiesNote ? `<div class="cnote">${esc(a.citiesNote)}</div>` : ''}
+    <h4>Counties</h4><div class="chips county">${a.counties.map(c => `<span>${esc(c)}</span>`).join('')}</div>
+    <h4 style="margin-top:8px">Controlling parties</h4>
+    <div class="${compact ? 'parties-grid' : ''}">${parties.map(p => compact ? `<div class="party compact"><b style="color:${p.oc || 'inherit'}">${esc(p.name)}</b><br><span>${esc(p.phone ? p.phone.split(' (')[0].split(';')[0] : 'see website')}</span> · <span><a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a></span></div>` : `<div class="party"><b ${p.oc ? `style="color:${p.oc}"` : ''}>${esc(p.name)}</b>
+      ${p.phone ? `<span>${esc(p.phone)}</span>` : p.unverified ? '<span>Contact details not verified; see the city website</span>' : ''}
+      ${p.address ? `<span>${esc(p.address)}</span>` : ''}
+      ${p.web ? `<span><a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></span>` : ''}</div>`).join('')}</div>`;
+}
+
+function renderDistricts() {
+  const host = $('#districts'); host.innerHTML = '';
+  const R = D.region, maxR = 105;
+  const rows = [{ id: null, name: 'DFW Region', full: `${R.count} water-supply lakes, all suppliers`, color: '#5cc4ff', stats: R,
+                  lakes: D.reservoirs.filter(r => r.pct != null), r: maxR }];
   for (const [id, o] of Object.entries(D.owners)) {
     if (!o.count) continue;
-    const el = document.createElement('div');
-    el.className = 'card owner' + (filterOwner === id ? ' active' : '');
-    el.style.setProperty('--oc', o.color);
-    const s2 = svgEl('svg', { width: 64, height: 64, viewBox: '0 0 64 64' }, el);
-    tank(s2, 32, 32, 29, o.pct, shade(o.color, 0.3), { fill: o.color });
-    const y = o.demandMgd ? (o.cons / (o.demandMgd * MGD_AFD * 365)).toFixed(1) + ' yrs of use' : '';
-    el.insertAdjacentHTML('beforeend', `<div><div class="nm">${o.short}</div><div class="pct" style="color:${statusColor(o.pct)}">${o.pct}%</div>
-      <div class="sub">${fmt(o.cons / 1e6, 2)}M ac-ft · ${o.count} lakes</div>
-      <div class="sub">${signed(o.chg30pct, 1, ' pts')} 30d · ${fmt(o.demandMgd)} MGD ${y ? '· ' + y : ''}</div></div>`);
-    el.title = `${o.name}\nServes: ${o.serves}\nClick to highlight on the map`;
-    el.onclick = () => { filterOwner = filterOwner === id ? null : id; renderHero(); applyFilter(); };
-    ow.appendChild(el);
+    rows.push({ id, name: o.short === 'Other' ? 'Shared / other holders' : o.short, full: o.short === 'Other' ? 'Trinity River Authority, Upper Trinity RWD, Denton, Irving' : o.name, color: o.color, stats: o, about: o.about,
+                lakes: D.reservoirs.filter(r => r.owner === id && r.pct != null),
+                r: Math.max(34, maxR * Math.sqrt(o.capacity / R.capacity)) });
+  }
+  for (const row of rows) {
+    const s = row.stats, el = document.createElement('div');
+    const active = filterOwner === row.id;
+    el.className = 'card district' + (active ? ' active' : '') + (filterOwner && !active && row.id ? ' faded' : '');
+    el.style.setProperty('--oc', row.color);
+    const share = row.id ? 100 * s.capacity / D.region.capacity : 100;
+    const yrs = s.demandMgd ? (s.cons / (s.demandMgd * MGD_AFD * 365)).toFixed(1) : null;
+    const tk = document.createElement('div'); tk.className = 'd-tank';
+    const size = row.r * 2 + 10, sv = svgEl('svg', { width: size, height: size, viewBox: `0 0 ${size} ${size}` }, tk);
+    tank(sv, size / 2, size / 2, row.r, s.pct, shade(row.color, 0.3), { fill: row.color, ringW: row.id ? 3 : 4 });
+    svgEl('text', { x: size / 2, y: size / 2 + (row.r > 60 ? 10 : 6), 'text-anchor': 'middle', fill: '#fff', 'font-size': row.r > 60 ? 30 : 16,
+      'font-weight': 700, style: 'paint-order:stroke;stroke:#07131f;stroke-width:4px' }, sv).textContent = `${s.pct}%`;
+    el.appendChild(tk);
+    let about;
+    if (row.id) about = aboutBlock(row.about);
+    else {   // region: union of counties, headline cities, and each supplier's main contact
+      const counties = [...new Set(Object.values(D.owners).flatMap(o => o.about?.counties || []).map(c => c.replace(/ \(.*\)/, '')))].sort();
+      about = aboutBlock({ population: 'Four supplier groups serve roughly 7 million people across North Texas.',
+        cities: ['Dallas', 'Fort Worth', 'Arlington', 'Plano', 'Irving', 'Garland', 'Frisco', 'McKinney', 'Grand Prairie', 'Mesquite', 'Denton', 'Richardson', 'Carrollton', 'Lewisville', 'Mansfield', 'and many more'],
+        counties, parties: [] },
+        Object.values(D.owners).flatMap(o => (o.about?.parties || []).slice(0, o.short === 'Other' ? 4 : 1).map(p => ({ ...p, oc: o.color }))), true);
+    }
+    el.insertAdjacentHTML('beforeend', `
+      <div class="d-stats">
+        <div class="nm">${esc(row.name)}</div><div class="full">${esc(row.full)}</div>
+        <div class="pct" style="color:${statusColor(s.pct)}">${s.pct}%</div>
+        <div class="s"><b>${fmt(s.cons)}</b> of ${fmt(s.capacity)} acre-feet</div>
+        <div class="s"><b>${fmt(s.cons * AF_GAL / 1e9)}</b> billion gallons</div>
+        <div class="s">30 days: ${signed(s.chg30pct, 1, ' pts')}</div>
+        <div class="s">Today's use: <b>${fmt(s.demandMgd)} MGD</b>${yrs ? ` · <b>${yrs}</b> yrs stored` : ''}</div>
+        ${row.id ? `<div class="share" title="Share of the region's storage capacity"><i style="width:${share}%"></i></div><div class="s">${share.toFixed(0)}% of region capacity</div>` : ''}
+      </div>
+      <div class="d-lakes"><h4>${row.lakes.length} lakes</h4>${lakeList(row.lakes)}</div>
+      <div class="d-about">${about}</div>`);
+    el.onclick = e => {
+      if (e.target.closest('a')) return;
+      const lake = e.target.closest('.lake-item'); if (lake) { openDetail(lake.dataset.opens); return; }
+      filterOwner = row.id === null ? null : (filterOwner === row.id ? null : row.id);
+      renderDistricts(); applyFilter();
+    };
+    host.appendChild(el);
   }
 }
 
-function renderPulse() {
-  const host = $('#pulse'); host.innerHTML = '';
+/* ---------- 2. River pulse ---------- */
+const STEM = [['08042800', 'W Fork near Jacksboro'], ['08044500', 'W Fork near Boyd'], ['08045550', 'W Fork, west Fort Worth'],
+  ['08048000', 'W Fork at Fort Worth'], ['08049500', 'W Fork at Grand Prairie'], ['08057000', 'Trinity at Dallas'],
+  ['08057410', 'Trinity below Dallas'], ['08062500', 'Trinity near Rosser'], ['08062700', 'Trinity at Trinidad']];
+const TRIBS = [{ site: '08047500', name: 'Clear Fork', seg: 2, side: -1, at: .75 }, { site: '08055560', name: 'Elm Fork', seg: 4, side: -1 },
+  { site: '08050100', name: 'Mountain Creek', seg: 4, side: 1, at: .3 }, { site: '08062000', name: 'East Fork', seg: 6, side: -1 }];
+const LAKES_ON_STEM = [{ id: 'bridgeport', seg: 0, short: 'Bridgeport' }, { id: 'eagle-mountain', seg: 1, at: .25, short: 'Eagle Mtn' }, { id: 'worth', seg: 1, at: .78, short: 'Worth' }];
+
+function normalClass(g) {
+  if (!g?.normal || g.avg7 == null) return { label: 'No normal on record', color: 'var(--dim)' };
+  if (g.avg7 < g.normal.p25) return { label: 'Below normal', color: 'var(--watch)' };
+  if (g.avg7 > g.normal.p75) return { label: 'Above normal', color: 'var(--water1)' };
+  return { label: 'Normal', color: '#7ee0a1' };
+}
+
+function renderRibbon() {
+  const svg = $('#ribbon'), W = 1240, H = 360, cy = 185, x0 = 70, x1 = W - 70;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = '';
+  const defs = svgEl('defs', {}, svg);
+  const gr = svgEl('linearGradient', { id: 'rib', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  [['0%', '#7fd3ff'], ['50%', '#2a8fd6'], ['100%', '#0f4f8f']].forEach(([o, c]) => svgEl('stop', { offset: o, 'stop-color': c }, gr));
+  const X = i => x0 + i * (x1 - x0) / (STEM.length - 1);
+  const half = q => q == null ? 2 : Math.min(70, 2.5 + 1.9 * Math.sqrt(q));
+  const st = STEM.map(([site, name], i) => ({ site, name, x: X(i), g: D.gages[site], t: half(D.gages[site]?.avg7) }));
+  let up = `M ${st[0].x} ${cy - st[0].t}`, lo = '';
+  for (let i = 1; i < st.length; i++) { const a = st[i - 1], b = st[i], m = (a.x + b.x) / 2;
+    up += ` C ${m} ${cy - a.t} ${m} ${cy - b.t} ${b.x} ${cy - b.t}`; }
+  lo = ` L ${st.at(-1).x} ${cy + st.at(-1).t}`;
+  for (let i = st.length - 2; i >= 0; i--) { const a = st[i + 1], b = st[i], m = (a.x + b.x) / 2;
+    lo += ` C ${m} ${cy + a.t} ${m} ${cy + b.t} ${b.x} ${cy + b.t}`; }
+  // tributaries first, so the main band covers their joins
+  for (const tb of TRIBS) {
+    const g = D.gages[tb.site]; if (!g) continue;
+    const jx = X(tb.seg) + (X(tb.seg + 1) - X(tb.seg)) * (tb.at ?? .55), t = half(g.avg7);
+    const sx = jx - 95, sy = cy + tb.side * (tb.side < 0 ? 105 : 85);
+    const d = `M ${sx} ${sy} C ${sx + 40} ${sy} ${jx - 30} ${cy + tb.side * 20} ${jx} ${cy}`;
+    svgEl('path', { d, fill: 'none', stroke: 'url(#rib)', 'stroke-width': 2 * t, 'stroke-linecap': 'round', opacity: .9 }, svg);
+    const f = svgEl('path', { d, class: 'rib-flow', 'stroke-width': 1.6 }, svg);
+    f.style.animationDuration = `${Math.max(3, 24 / Math.log10((g.avg7 || 0) + 3))}s`;
+    const nc = normalClass(g);
+    // top tributaries: label centered above the start; bottom ones: label to the left of the start
+    const [lx, ly, la] = tb.side < 0 ? [sx, sy - t - 22, 'middle'] : [sx - t - 6, sy + 4, 'end'];
+    svgEl('text', { x: lx, y: ly, 'text-anchor': la, fill: '#e6eef5', 'font-size': 12, 'font-weight': 600 }, svg).textContent = tb.name;
+    svgEl('text', { x: lx, y: ly + 15, 'text-anchor': la, fill: nc.color, 'font-size': 11 }, svg).textContent =
+      `${fmt(g.avg7)} cfs · ${g.pctNormal != null ? g.pctNormal + '% of normal' : nc.label}`;
+  }
+  svgEl('path', { d: up + lo + ' Z', fill: 'url(#rib)', opacity: .95 }, svg);
+  for (const k of [-0.45, 0, 0.45]) {   // flowing streaks inside the band
+    let d = `M ${st[0].x} ${cy + k * st[0].t}`;
+    for (let i = 1; i < st.length; i++) { const a = st[i - 1], b = st[i], m = (a.x + b.x) / 2;
+      d += ` C ${m} ${cy + k * a.t} ${m} ${cy + k * b.t} ${b.x} ${cy + k * b.t}`; }
+    const f = svgEl('path', { d, class: 'rib-flow', 'stroke-width': 1.8 }, svg);
+    f.style.animationDuration = `${5 + Math.abs(k) * 4}s`;
+  }
+  for (const lk of LAKES_ON_STEM) {   // lakes sitting on the West Fork
+    const r = D.reservoirs.find(x => x.id === lk.id); if (!r) continue;
+    const x = X(lk.seg) + (X(lk.seg + 1) - X(lk.seg)) * (lk.at ?? .5);
+    const g = svgEl('g', { class: 'res', 'data-opens': r.id }, svg);
+    tank(g, x, cy - 62, 17, r.pct, shade(OWN[r.owner], .3), { fill: OWN[r.owner] });
+    svgEl('text', { x, y: cy - 66, 'text-anchor': 'middle', fill: '#fff', 'font-size': 10, 'font-weight': 700, style: 'paint-order:stroke;stroke:#07131f;stroke-width:3px' }, g).textContent = `${Math.round(r.pct)}%`;
+    svgEl('text', { x, y: cy - 86, 'text-anchor': 'middle', fill: '#c9d6e2', 'font-size': 11 }, g).textContent = lk.short;
+    g.addEventListener('click', () => openDetail(r.id));
+  }
+  for (const s of st) {
+    const nc = normalClass(s.g);
+    svgEl('line', { x1: s.x, x2: s.x, y1: cy - s.t - 4, y2: cy + s.t + 10, stroke: '#ffffff60', 'stroke-dasharray': '2 3' }, svg);
+    svgEl('circle', { cx: s.x, cy: cy + s.t + 10, r: 3.5, fill: '#e6eef5' }, svg);
+    [[s.name, '#c9d6e2', 11.5, 400], [s.g ? `${fmt(s.g.avg7)} cfs` : 'no data', '#fff', 14, 700],
+     [s.g?.pctNormal != null ? `${s.g.pctNormal}% of normal` : nc.label, nc.color, 11.5, 600]].forEach(([txt, col, fs, fw], i) =>
+      svgEl('text', { x: s.x, y: 305 + i * 17, 'text-anchor': 'middle', fill: col, 'font-size': fs, 'font-weight': fw }, svg).textContent = txt);
+  }
+}
+
+/* Semicircle dial. The needle uses the gage's own history for today's date:
+   25th percentile at 30% of the arc, median at the top, 75th percentile at 70%. */
+function dial(g) {
+  const W = 170, H = 92, cx = 85, cy = 82, R = 66;
+  const n = g.normal, v = g.avg7 ?? 0;
+  let pos = .5;
+  if (n) {
+    const pts = [[0, 0], [n.p25, .3], [n.p50, .5], [n.p75, .7], [Math.max(n.p75 * 4, n.p75 + 1), 1]];
+    pos = 1;
+    for (let i = 1; i < pts.length; i++) if (v <= pts[i][0]) {
+      const [a, pa] = pts[i - 1], [b, pb] = pts[i]; pos = pa + (pb - pa) * ((v - a) / ((b - a) || 1)); break; }
+  }
+  const ang = p => Math.PI * (1 - p), P = (p, r) => [cx + r * Math.cos(ang(p)), cy - r * Math.sin(ang(p))];
+  const arc = (a, b, col) => { const [x1, y1] = P(a, R), [x2, y2] = P(b, R);
+    return `<path d="M ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2}" stroke="${col}" stroke-width="11" fill="none"/>`; };
+  const [nx, ny] = P(pos, R - 14);
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    ${arc(0, .3, '#9c7a1f')}${arc(.3, .7, '#2f8f63')}${arc(.7, 1, '#1d6fb3')}
+    <line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="5" fill="#fff"/>
+    <text x="10" y="${H - 1}" fill="#8ea4b8" font-size="9.5">low</text><text x="${W - 10}" y="${H - 1}" fill="#8ea4b8" font-size="9.5" text-anchor="end">high</text></svg>`;
+}
+
+function renderDials() {
+  const host = $('#dials'); host.innerHTML = '';
   for (const site of D.keyGages) {
     const g = D.gages[site]; if (!g) continue;
-    const ser = g.series.map(x => x[1]);
-    host.insertAdjacentHTML('beforeend', `<div class="card gauge" title="USGS ${site}: ${g.name}">
-      <div class="g-nm">${g.name.replace(', TX', '')}</div>
-      <div class="g-v">${fmt(g.avg7)} <small>cfs · ${fmt(g.avg7 * 0.646317, 0)} MGD</small></div>
-      ${sparkline(ser, 160, 24)}</div>`);
+    const nc = normalClass(g);
+    host.insertAdjacentHTML('beforeend', `<div class="card dial" title="USGS ${site}: ${esc(g.name)}${g.normal ? `&#10;Normal for today: ${fmt(g.normal.p25)} to ${fmt(g.normal.p75)} cfs (middle half of ${g.normal.years} years)` : ''}">
+      <div class="g-nm">${esc(g.name.replace(', TX', ''))}</div>${dial(g)}
+      <div class="g-v">${fmt(g.avg7)} <small>cfs · ${fmt(g.avg7 * CFS_MGD)} MGD</small></div>
+      <div class="g-s" style="color:${nc.color}">${nc.label}${g.pctNormal != null ? ` · ${g.pctNormal}% of median` : ''}</div>
+      ${sparkline(g.series.map(x => x[1]), 170, 22, '#6f8aa0')}</div>`);
   }
 }
 
-/* ---------- map ---------- */
+/* ---------- 3. Map ---------- */
 const BOX = { lonMin: -98.2, lonMax: -95.25, latMin: 31.82, latMax: 34.0 };
 const W = 1200, K = Math.cos(33 * Math.PI / 180);
 const H = Math.round(W * (BOX.latMax - BOX.latMin) / ((BOX.lonMax - BOX.lonMin) * K));
 const px = (lat, lon) => [(lon - BOX.lonMin) / (BOX.lonMax - BOX.lonMin) * W, (BOX.latMax - lat) / (BOX.latMax - BOX.latMin) * H];
 const radius = cap => 7 + 0.032 * Math.sqrt(cap || 0);
-/* Place a label beside a node of radius rad: below (default), above, left or right. */
 function placeLabel(t, x, y, rad, where = 'below') {
   const pos = { below: [x, y + rad + 13, 'middle'], above: [x, y - rad - 6, 'middle'],
                 left: [x - rad - 5, y + 4, 'end'], right: [x + rad + 5, y + 4, 'start'] }[where] || [x, y + rad + 13, 'middle'];
@@ -265,21 +452,14 @@ function renderMap() {
   D.customers.forEach(c => nodes[c.id] = { xy: px(c.lat, c.lon), r: 14, owner: c.owner });
   D.extraNodes.forEach(n => nodes[n.id] = { xy: px(n.lat, n.lon), r: 8, owner: n.owner });
 
-  // faint graticule and place hints
   const bg = svgEl('g', { opacity: .5 }, svg);
   for (let lat = 32; lat <= 34; lat += 0.5) { const [, y] = px(lat, 0); svgEl('line', { x1: 0, x2: W, y1: y, y2: y, stroke: '#12283b' }, bg); }
   for (let lon = -98; lon <= -95.5; lon += 0.5) { const [x] = px(0, lon); svgEl('line', { x1: x, x2: x, y1: 0, y2: H, stroke: '#12283b' }, bg); }
-  [['Fort Worth', 32.72, -97.33], ['Dallas', 32.78, -96.8]].forEach(([n, la, lo]) => {
-    const [x, y] = px(la, lo); svgEl('circle', { cx: x, cy: y, r: 60, fill: '#ffffff05' }, bg);
-  });
 
-  // rivers: segment flow comes from the nearest gage on that reach
   const gRiv = svgEl('g', { id: 'L-rivers' }, svg);
   const gGage = svgEl('g', { id: 'L-gages' }, svg);
   for (const rv of D.rivers) {
-    const pts = rv.points.map(p => p[0] === 'res'
-      ? { xy: nodes[p[1]]?.xy, res: p[1] }
-      : { xy: px(p[1], p[2]), site: p[3] });
+    const pts = rv.points.map(p => p[0] === 'res' ? { xy: nodes[p[1]]?.xy, res: p[1] } : { xy: px(p[1], p[2]), site: p[3] });
     for (let i = 0; i < pts.length - 1; i++) {
       const a = pts[i], b = pts[i + 1]; if (!a.xy || !b.xy) continue;
       const site = a.res ? b.site : (a.site || b.site);
@@ -292,20 +472,19 @@ function renderMap() {
         f.style.animationDuration = `${Math.max(2.5, 22 / Math.log10(q + 3))}s`;
       }
       const hit = svgEl('path', { d: path, stroke: 'transparent', 'stroke-width': 12, fill: 'none' }, gRiv);
-      hit.addEventListener('mousemove', e => tip(e, `<b>${rv.name}</b><br>${q == null ? 'No gage on this reach' :
-        `${fmt(q)} cfs (7-day avg) · ${fmt(q * CFS_AFD)} acre-feet/day<br><span style="color:var(--dim)">USGS ${site} ${D.gages[site].name}</span>`}`));
+      hit.addEventListener('mousemove', e => tip(e, `<b>${esc(rv.name)}</b><br>${q == null ? 'No gage on this reach' :
+        `${fmt(q)} cfs (7-day avg) · ${fmt(q * CFS_AFD)} acre-feet/day<br><span style="color:var(--dim)">USGS ${site} ${esc(D.gages[site].name)}</span>`}`));
       hit.addEventListener('mouseleave', hideTip);
     }
     for (const p of pts) {
       if (!p.site || !D.gages[p.site]) continue;
-      const g = D.gages[p.site];
+      const g = D.gages[p.site], nc = normalClass(g);
       const c = svgEl('circle', { cx: p.xy[0], cy: p.xy[1], r: 3.2, class: 'gdot' }, gGage);
-      c.addEventListener('mousemove', e => tip(e, `<b>${g.name}</b><br>USGS ${p.site}<br>7-day avg <b>${fmt(g.avg7)} cfs</b> · latest ${fmt(g.latest)} cfs (${g.latestDate})<br>${sparkline(g.series.map(x => x[1]), 200, 34)}`));
+      c.addEventListener('mousemove', e => tip(e, `<b>${esc(g.name)}</b><br>USGS ${p.site}<br>7-day avg <b>${fmt(g.avg7)} cfs</b> · <span style="color:${nc.color}">${nc.label}</span><br>${sparkline(g.series.map(x => x[1]), 200, 34)}`));
       c.addEventListener('mouseleave', hideTip);
     }
   }
 
-  // pipelines (modeled): customer draws + reservoir-to-reservoir transfers
   const gPipe = svgEl('g', { id: 'L-pipes' }, svg);
   const pipes = [];
   for (const c of D.customers) for (const [src, share] of c.sources)
@@ -317,50 +496,42 @@ function renderMap() {
     const [x1, y1] = A.xy, [x2, y2] = B.xy, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
     const bow = Math.min(60, L * 0.18), mx = (x1 + x2) / 2 - dy / L * bow, my = (y1 + y2) / 2 + dx / L * bow;
     const d = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
-    const w = p.planned ? 2 : 1.2 + p.mgd / 35;
-    const el = svgEl('path', { d, class: 'pipe ' + (p.planned ? 'planned' : 'flow'), stroke: OWN[p.owner], 'stroke-width': w, 'data-owner': p.owner }, gPipe);
+    const el = svgEl('path', { d, class: 'pipe ' + (p.planned ? 'planned' : 'flow'), stroke: OWN[p.owner], 'stroke-width': p.planned ? 2 : 1.2 + p.mgd / 35, 'data-owner': p.owner }, gPipe);
     if (!p.planned) el.style.animationDuration = `${Math.max(3, 40 / Math.sqrt(p.mgd + 1))}s`;
     const hit = svgEl('path', { d, stroke: 'transparent', 'stroke-width': 12, fill: 'none', 'data-owner': p.owner }, gPipe);
-    hit.addEventListener('mousemove', e => tip(e, `<b>${p.name}</b><br>${p.planned ? 'Not yet in service' : `≈ ${fmt(p.mgd)} MGD · ${fmt(p.mgd * MGD_AFD)} acre-feet/day`}<br><span style="color:var(--dim)">${p.kind}: estimate, not a measurement</span>`));
+    hit.addEventListener('mousemove', e => tip(e, `<b>${esc(p.name)}</b><br>${p.planned ? 'Not yet in service' : `≈ ${fmt(p.mgd)} MGD · ${fmt(p.mgd * MGD_AFD)} acre-feet/day`}<br><span style="color:var(--dim)">${p.kind}: estimate, not a measurement</span>`));
     hit.addEventListener('mouseleave', hideTip);
   }
 
-  // extra nodes (wetland)
   for (const n of D.extraNodes) {
     const [x, y] = nodes[n.id].xy, g = svgEl('g', { class: 'city', 'data-owner': n.owner }, svg);
     svgEl('rect', { x: x - 7, y: y - 7, width: 14, height: 14, rx: 7, stroke: OWN[n.owner], fill: '#103024' }, g);
     svgEl('text', { x, y: y + 20, 'text-anchor': 'middle' }, g).textContent = n.name;
   }
-
-  // cities
   for (const c of D.customers) {
     const [x, y] = nodes[c.id].xy, g = svgEl('g', { class: 'city', 'data-owner': c.owner }, svg);
     svgEl('rect', { x: x - 13, y: y - 13, width: 26, height: 26, rx: 5, stroke: OWN[c.owner] }, g);
-    // tiny skyline glyph
     svgEl('path', { d: `M${x - 8},${y + 7} v-8 h4 v-4 h4 v6 h4 v-9 h4 v15 z`, fill: OWN[c.owner], opacity: .85 }, g);
     const ct = svgEl('text', {}, g); ct.textContent = `${c.name} · ${fmt(c.mgdNow)} MGD`;
     placeLabel(ct, x, y, 14, c.label);
-    g.addEventListener('mousemove', e => tip(e, `<b>${c.name}</b><br>Today ≈ <b>${fmt(c.mgdNow)} MGD</b> (annual avg ${c.avgMgd} × ${D.month} factor ${D.seasonalFactor})<br>${c.note}<br>Sources: ${c.sources.map(([s, f]) => `${resById[s]?.name || s} ${Math.round(f * 100)}%`).join(', ')}`));
+    g.addEventListener('mousemove', e => tip(e, `<b>${esc(c.name)}</b><br>Today ≈ <b>${fmt(c.mgdNow)} MGD</b> (annual avg ${c.avgMgd} × ${D.month} factor ${D.seasonalFactor})<br>${esc(c.note)}<br>Sources: ${c.sources.map(([s, f]) => `${esc(resById[s]?.name || s)} ${Math.round(f * 100)}%`).join(', ')}`));
     g.addEventListener('mouseleave', hideTip);
   }
-
-  // reservoirs on top
   for (const r of D.reservoirs) {
     if (r.pct == null) continue;
     const [x, y] = nodes[r.id].xy, rad = nodes[r.id].r;
-    const g = svgEl('g', { class: 'res', 'data-owner': r.owner }, svg);
+    const g = svgEl('g', { class: 'res', 'data-owner': r.owner, 'data-opens': r.id }, svg);
     tank(g, x, y, rad, r.pct, shade(OWN[r.owner], 0.3), { fill: OWN[r.owner] });
     if (r.flood > 0) svgEl('circle', { cx: x, cy: y, r: rad + 5, fill: 'none', stroke: '#7fd3ff', 'stroke-dasharray': '2 4', 'stroke-width': 1.5 }, g);
     const short = r.name.replace(' Reservoir', '').replace('Lake ', '').replace(' Lake', '');
     const p = svgEl('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'pctlbl', style: `fill:${r.pct < 80 ? statusColor(r.pct) : '#fff'}` }, g);
     p.textContent = `${Math.round(r.pct)}%`;
     const t = svgEl('text', {}, g);
-    if (rad < 15) { p.remove(); t.textContent = `${short} ${Math.round(r.pct)}%`; }  // small tanks: one combined label
-    else t.textContent = short;
+    if (rad < 15) { p.remove(); t.textContent = `${short} ${Math.round(r.pct)}%`; } else t.textContent = short;
     placeLabel(t, x, y, rad, r.label);
-    g.addEventListener('mousemove', e => tip(e, `<b>${r.name}</b> <span class="tag">${D.owners[r.owner].short}</span><br>
+    g.addEventListener('mousemove', e => tip(e, `<b>${esc(r.name)}</b> <span class="tag">${D.owners[r.owner].short}</span><br>
       <b style="color:${statusColor(r.pct)}">${r.pct}% full</b> · ${fmt(r.cons)} of ${fmt(r.capacity)} acre-feet<br>
-      Level ${fmt(r.level, 2)} ft · 30 days ${signed(r.chg30ft, 2, ' ft')}${r.flood > 0 ? `<br>+${fmt(r.flood)} acre-feet in flood storage` : ''}<br>
+      Level ${fmt(r.level, 2)} ft${r.fullPool ? ` (full pool ${fmt(r.fullPool, 1)} ft)` : ''} · 30 days ${signed(r.chg30ft, 2, ' ft')}${r.flood > 0 ? `<br>+${fmt(r.flood)} acre-feet in flood storage` : ''}<br>
       ${sparkline(r.series.map(s => s[1]), 200, 30)}<br><span style="color:var(--dim)">Click for the water balance</span>`));
     g.addEventListener('mouseleave', hideTip);
     g.addEventListener('click', () => openDetail(r.id));
@@ -373,7 +544,7 @@ function renderLegend() {
   L.innerHTML = `
     <span><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke="#a9bccb" stroke-width="3" stroke-dasharray="2 5"/></svg> River, measured (USGS)</span>
     <span><svg width="34" height="10"><line x1="2" y1="5" x2="32" y2="5" stroke="#b8c1cc" stroke-width="3" stroke-dasharray="6 5"/></svg> Pipeline / draw, modeled (owner color)</span>
-    <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#ff7a45" stroke="#ffb08f" stroke-width="2"/></svg> Tank size = capacity, water level = % full, color = owner; % label amber or red when low</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#ff7a45" stroke="#ffb08f" stroke-width="2"/></svg> Tank size = capacity, water level = % full, color = owner</span>
     <span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="none" stroke="#7fd3ff" stroke-dasharray="2 3"/></svg> Above conservation pool</span>
     ${Object.entries(D.owners).map(([k, o]) => `<span style="color:${o.color}">● ${o.short}</span>`).join('')}
     <span style="margin-left:auto"></span>
@@ -382,18 +553,18 @@ function renderLegend() {
 }
 function applyLayers() { for (const k in layers) { const g = document.getElementById('L-' + k); if (g) g.style.display = layers[k] ? '' : 'none'; } }
 function applyFilter() {
-  document.querySelectorAll('#map [data-owner]').forEach(el => el.classList.toggle('dim-out', !!filterOwner && el.dataset.owner !== filterOwner));
+  document.querySelectorAll('#map [data-owner], #rank [data-owner]').forEach(el =>
+    el.classList.toggle('dim-out', !!filterOwner && el.dataset.owner !== filterOwner));
 }
 
-/* ---------- ranking ---------- */
+/* ---------- 4. Ranking ---------- */
 function renderRank() {
   const host = $('#rank'); host.innerHTML = '';
-  const rows = D.reservoirs.filter(r => r.pct != null).sort((a, b) => b.pct - a.pct);
-  for (const r of rows) {
-    const el = document.createElement('div'); el.className = 'row';
+  for (const r of D.reservoirs.filter(r => r.pct != null).sort((a, b) => b.pct - a.pct)) {
+    const el = document.createElement('div'); el.className = 'row'; el.dataset.owner = r.owner; el.dataset.opens = r.id;
     const start = r.series[0][2];
     el.innerHTML = `<span class="dot" style="background:${OWN[r.owner]}"></span>
-      <span><b>${r.name}</b><br><span style="color:var(--dim);font-size:12px">${D.owners[r.owner].short} · ${fmt(r.capacity)} ac-ft</span></span>
+      <span><b>${esc(r.name)}</b><br><span style="color:var(--dim);font-size:12px">${D.owners[r.owner].short} · ${fmt(r.capacity)} ac-ft</span></span>
       <div class="bar" title="30 days ago: ${start}%"><i class="${status(r.pct)}" style="width:${Math.min(100, r.pct)}%"></i><u style="left:${Math.min(99.5, start)}%"></u></div>
       <span class="num" style="font-size:16px;font-weight:700;color:${statusColor(r.pct)}">${r.pct}%</span>
       <span class="num">${signed(r.chg30pct, 1, ' pts')}<br>${signed(r.chg30ft, 2, ' ft')}</span>
@@ -401,9 +572,33 @@ function renderRank() {
     el.onclick = () => openDetail(r.id);
     host.appendChild(el);
   }
+  applyFilter();
 }
 
-/* ---------- detail drawer: the water balance ---------- */
+/* ---------- detail drawer ---------- */
+function levelChart(series, fullPool) {
+  const Wc = 490, Hc = 170, L = 58, Rm = 12, T = 12, B = 26, lv = series.map(s => s[1]);
+  let lo = Math.min(...lv), hi = Math.max(...lv);
+  const poolIn = fullPool != null && fullPool - hi <= Math.max(1.5, (hi - lo) * 1.5);
+  if (poolIn) hi = Math.max(hi, fullPool);
+  const pad = Math.max(0.1, (hi - lo) * 0.12); lo -= pad; hi += pad;
+  const x = i => L + i / (series.length - 1) * (Wc - L - Rm), y = v => T + (hi - v) / (hi - lo) * (Hc - T - B);
+  let s = `<svg width="100%" viewBox="0 0 ${Wc} ${Hc}" style="font-size:11px">`;
+  for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, yy = y(v);
+    s += `<line x1="${L}" x2="${Wc - Rm}" y1="${yy}" y2="${yy}" stroke="#ffffff14"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end" fill="#8ea4b8">${v.toFixed(1)} ft</text>`; }
+  if (poolIn) s += `<line x1="${L}" x2="${Wc - Rm}" y1="${y(fullPool)}" y2="${y(fullPool)}" stroke="#7fd3ff" stroke-dasharray="5 4"/>
+    <text x="${Wc - Rm}" y="${y(fullPool) - 5}" text-anchor="end" fill="#7fd3ff">Full pool ${fullPool.toFixed(1)} ft</text>`;
+  const pts = series.map((p, i) => `${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+  s += `<polygon points="${x(0)},${Hc - B} ${pts} ${x(series.length - 1)},${Hc - B}" fill="#5cc4ff22"/>`;
+  s += `<polyline points="${pts}" fill="none" stroke="#7fd3ff" stroke-width="2"/>`;
+  s += `<circle cx="${x(series.length - 1)}" cy="${y(lv.at(-1))}" r="4" fill="#fff"/>`;
+  [0, Math.floor((series.length - 1) / 2), series.length - 1].forEach(i =>
+    s += `<text x="${x(i)}" y="${Hc - 8}" text-anchor="${i === 0 ? 'start' : i === series.length - 1 ? 'end' : 'middle'}" fill="#8ea4b8">${shortDate(series[i][0])}</text>`);
+  s += '</svg>';
+  if (fullPool != null && !poolIn) s += `<div style="color:var(--dim);font-size:12px">Full pool (${fullPool.toFixed(1)} ft) is ${(fullPool - lv.at(-1)).toFixed(2)} ft above today's level, above the top of this chart.</div>`;
+  return s;
+}
+
 function waterfall(items, total) {
   const W2 = 470, rowH = 26, left = 190, plotW = W2 - left - 60;
   let run = 0; const segs = items.map(([label, v, cls]) => { const a = run; run += v; return { label, v, a, b: run, cls }; });
@@ -430,19 +625,19 @@ function waterfall(items, total) {
 
 function openDetail(id) {
   const r = D.reservoirs.find(x => x.id === id), o = D.owners[r.owner], b = r.balance;
-  let html = `<h3>${r.name}</h3><div><span class="tag" style="color:${o.color};border-color:${o.color}">${o.name}</span></div>
+  const below = r.fullPool != null ? r.fullPool - r.level : null;
+  let html = `<h3>${esc(r.name)}</h3><div><span class="tag" style="color:${o.color};border-color:${o.color}">${esc(o.name)}</span></div>
     <div class="kv">
       <div><span>Percent full</span><b style="color:${statusColor(r.pct)}">${r.pct}%</b></div>
       <div><span>Lake level</span><b>${fmt(r.level, 2)} ft</b></div>
-      <div><span>30-day change</span><b>${signed(r.chg30ft, 2, ' ft')}</b></div>
+      <div><span>${below != null && below < 0 ? 'Above' : 'Below'} full pool</span><b>${below != null ? fmt(Math.abs(below), 2) + ' ft' : '–'}</b></div>
       <div><span>Stored</span><b>${fmt(r.cons)}</b> ac-ft</div>
       <div><span>Capacity</span><b>${fmt(r.capacity)}</b> ac-ft</div>
-      <div><span>Surface</span><b>${fmt(r.area)}</b> acres</div>
+      <div><span>30-day change</span><b>${signed(r.chg30ft, 2, ' ft')}</b></div>
     </div>
-    <p>${r.rights}</p>
+    <p>${esc(r.rights)}</p>
     ${r.flood > 0 ? `<p class="note">The lake is above its conservation pool: ${fmt(r.flood)} acre-feet is sitting in flood storage and will be released.</p>` : ''}
-    <h2 style="margin-top:18px">Level, last 30 days (feet)</h2>${sparkline(r.series.map(s => s[1]), 470, 70, '#7fd3ff')}
-    <div style="display:flex;justify-content:space-between;color:var(--dim);font-size:11px"><span>${r.series[0][0]}</span><span>${r.date}</span></div>`;
+    <h2 style="margin-top:18px">Lake level, last 30 days (feet above sea level)</h2>${levelChart(r.series, r.fullPool)}`;
   if (b) {
     const tin = b.transfersIn.reduce((s, t) => s + t.mgd, 0) * MGD_AFD, tout = b.transfersOut.reduce((s, t) => s + t.mgd, 0) * MGD_AFD;
     const items = [['River inflow (gaged)', b.gagedIn], ['Pipelines in (modeled)', tin], ['Released downstream (gaged)', -b.gagedOut],
@@ -459,49 +654,62 @@ function openDetail(id) {
       <p>Observed change: <b>${fmt(b.dS)} acre-feet/day</b> (${fmt(b.dS / MGD_AFD)} MGD equivalent).
       ${r.runwayDays ? ` If this week's decline held with no rain, the stored water would last about <b>${duration(r.runwayDays)}</b>.` : ' Storage is holding or rising.'}</p>
       <table>
-        ${b.inParts.map(p => `<tr><td>In · ${p.name}</td><td class="num">${fmt(p.cfs)} cfs</td></tr>`).join('')}
-        ${b.outParts.map(p => `<tr><td>${p.sign > 0 ? 'Out' : 'Less'} · ${p.name}</td><td class="num">${fmt(p.cfs)} cfs</td></tr>`).join('')}
+        ${b.inParts.map(p => `<tr><td>In · ${esc(p.name)}</td><td class="num">${fmt(p.cfs)} cfs</td></tr>`).join('')}
+        ${b.outParts.map(p => `<tr><td>${p.sign > 0 ? 'Out' : 'Less'} · ${esc(p.name)}</td><td class="num">${fmt(p.cfs)} cfs</td></tr>`).join('')}
         ${[...b.inMissing, ...b.outMissing].map(s => `<tr><td style="color:var(--dim)">Gage ${s}: no recent data</td><td></td></tr>`).join('')}
-        ${b.draws.map(d => `<tr><td>Draw · ${d.to} <span class="tag">modeled</span></td><td class="num">${fmt(d.mgd, 1)} MGD</td></tr>`).join('')}
-        ${b.transfersIn.map(t => `<tr><td>Pipeline in · ${t.name} <span class="tag">typical</span></td><td class="num">${fmt(t.mgd)} MGD</td></tr>`).join('')}
-        ${b.transfersOut.map(t => `<tr><td>Pipeline out · ${t.name} <span class="tag">${t.mgd ? 'typical' : 'planned'}</span></td><td class="num">${fmt(t.mgd)} MGD</td></tr>`).join('')}
+        ${b.draws.map(d => `<tr><td>Draw · ${esc(d.to)} <span class="tag">modeled</span></td><td class="num">${fmt(d.mgd, 1)} MGD</td></tr>`).join('')}
+        ${b.transfersIn.map(t => `<tr><td>Pipeline in · ${esc(t.name)} <span class="tag">typical</span></td><td class="num">${fmt(t.mgd)} MGD</td></tr>`).join('')}
+        ${b.transfersOut.map(t => `<tr><td>Pipeline out · ${esc(t.name)} <span class="tag">${t.mgd ? 'typical' : 'planned'}</span></td><td class="num">${fmt(t.mgd)} MGD</td></tr>`).join('')}
         <tr><td>Evaporation · ${fmt(r.area)} acres × ${D.evapFtPerDay} ft/day (${D.month})</td><td class="num">${fmt(b.evap)} ac-ft/day</td></tr>
       </table>`;
   }
   $('#detail').innerHTML = html;
   $('#drawer').classList.add('open');
 }
+const closeDrawer = () => $('#drawer').classList.remove('open');
+$('#close').onclick = closeDrawer;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+// A click anywhere outside the panel closes it, unless that click opens another lake.
+document.addEventListener('click', e => {
+  const dr = $('#drawer');
+  if (dr.classList.contains('open') && !dr.contains(e.target) && !e.target.closest('[data-opens]')) closeDrawer();
+});
 
-/* ---------- tooltip + boot ---------- */
+/* ---------- tooltip, tabs, boot ---------- */
 const tipEl = $('#tip');
 function tip(e, html) { tipEl.innerHTML = html; tipEl.style.display = 'block';
   const x = Math.min(e.clientX + 16, innerWidth - tipEl.offsetWidth - 10), y = Math.min(e.clientY + 16, innerHeight - tipEl.offsetHeight - 10);
   tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px'; }
 function hideTip() { tipEl.style.display = 'none'; }
-$('#close').onclick = () => $('#drawer').classList.remove('open');
-document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#drawer').classList.remove('open'); });
+
+// highlight the tab for whichever section sits in the middle of the screen
+const tabLinks = [...document.querySelectorAll('#tabs a')];
+const sectionObserver = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting)
+    tabLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section').forEach(s => sectionObserver.observe(s));
 
 function renderFoot() {
   $('#foot').innerHTML = `<p><b>How to read this.</b> Lake levels, storage and surface area are the Texas Water Development Board's daily estimates
-    (<a href="https://www.waterdatafortexas.org/reservoirs/statewide" target="_blank">waterdatafortexas.org</a>). River flows are USGS daily means, averaged over ${D.window} days.
-    Percent full is conservation storage divided by conservation capacity. Lake Texoma is shown but left out of the regional totals because of its size and shared use.</p>
+    (<a href="https://www.waterdatafortexas.org/reservoirs/statewide" target="_blank" rel="noopener">waterdatafortexas.org</a>). River flows are USGS daily means, averaged over ${D.window} days;
+    "normal" is the middle half (25th to 75th percentile) of that gage's flows on this calendar date. Percent full is conservation storage divided by conservation capacity.
+    Lake Texoma is shown but left out of the regional totals because of its size and shared use.</p>
     <p><b>What is estimated.</b> Pipeline deliveries and city draws are not published in real time. They are modeled from typical annual demand × a ${D.month} seasonal factor (${D.seasonalFactor}),
-    split across each utility's sources, and drawn dashed. Evaporation uses typical North Texas monthly lake evaporation (${D.evapFtPerDay} ft/day this month).
-    "Unexplained" is what is left over in each lake's balance: ungaged runoff, rain on the lake, or the difference between modeled and actual draws.
-    Ownership notes are summaries; contract volumes are approximate.</p>`;
+    split across each utility's sources. Evaporation uses typical North Texas monthly lake evaporation (${D.evapFtPerDay} ft/day this month).
+    "Unexplained" is what is left over in each lake's balance. Contact details and service areas come from each supplier's own website; ownership notes are summaries.</p>`;
 }
 
 async function load() {
   const res = await fetch('data/snapshot.json', { cache: 'no-store' });
   D = await res.json();
-  const when = new Date(D.generated);
   const latest = D.reservoirs.map(r => r.date).filter(Boolean).sort().pop();
-  $('#asof').textContent = `Lake data through ${latest} · refreshed ${when.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}`;
-  renderHero(); renderPulse(); renderLegend(); renderMap(); renderRank(); renderFoot();
+  $('#asof').textContent = `Lake data through ${latest} · refreshed ${new Date(D.generated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}`;
+  renderDistricts(); renderRibbon(); renderDials(); renderLegend(); renderMap(); renderRank(); renderFoot();
 }
 if (!['127.0.0.1', 'localhost'].includes(location.hostname)) $('#refresh').style.display = 'none';  // static host: data refreshes on schedule
 $('#refresh').onclick = async () => { const b = $('#refresh'); b.disabled = true; b.textContent = 'Refreshing…';
-  try { await fetch('/api/refresh'); await load(); } finally { b.disabled = false; b.textContent = 'Refresh data'; } };
+  try { await fetch('api/refresh'); await load(); } finally { b.disabled = false; b.textContent = 'Refresh data'; } };
 load();
 setInterval(load, 30 * 60 * 1000);
 </script>

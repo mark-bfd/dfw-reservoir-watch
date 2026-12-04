@@ -5,25 +5,212 @@
       "name": "Tarrant Regional Water District",
       "short": "TRWD",
       "color": "#3ddc84",
-      "serves": "Fort Worth, Arlington, Mansfield, Trinity River Authority (about 2.1 million people)"
+      "serves": "Fort Worth, Arlington, Mansfield and the Trinity River Authority, and through them more than 2.4 million people",
+      "about": {
+        "population": "More than 2.4 million people (2024 drought plan)",
+        "cities": [
+          "Fort Worth",
+          "Arlington",
+          "Mansfield",
+          "Trinity River Authority"
+        ],
+        "citiesNote": "Primary customers. TRWD is responsible for supplying more than 70 cities across 11 counties.",
+        "counties": [
+          "Jack",
+          "Wise",
+          "Denton",
+          "Parker",
+          "Tarrant",
+          "Johnson",
+          "Ellis",
+          "Kaufman",
+          "Henderson",
+          "Navarro",
+          "Freestone"
+        ],
+        "parties": [
+          {
+            "name": "Tarrant Regional Water District",
+            "web": "https://www.trwd.com/",
+            "phone": "(817) 335-2491",
+            "address": "800 E. Northside Drive, Fort Worth, TX 76102"
+          }
+        ],
+        "sources": [
+          "https://www.trwd.com/contact/",
+          "https://www.trwd.com/wp-content/uploads/2024/11/2024-TRWD-Conservation-and-Drought-Contingency-and-Emergency-Water-Management-Plan-Final.pdf"
+        ]
+      }
     },
     "dallas": {
       "name": "Dallas Water Utilities",
       "short": "Dallas",
       "color": "#ff7a45",
-      "serves": "Dallas and 27 wholesale customer cities (about 2.6 million people)"
+      "serves": "Dallas and 27 nearby communities, about 2.6 million people",
+      "about": {
+        "population": "About 2.6 million people: 1.39 million in Dallas, 1.23 million in wholesale customer cities (FY25)",
+        "cities": [
+          "Dallas",
+          "Addison",
+          "Balch Springs",
+          "Carrollton",
+          "Cedar Hill",
+          "Cockrell Hill",
+          "Coppell",
+          "DFW Airport",
+          "DeSoto",
+          "Duncanville",
+          "Farmers Branch",
+          "Flower Mound",
+          "Glenn Heights",
+          "Grand Prairie",
+          "Hutchins",
+          "Irving",
+          "Lancaster",
+          "Lewisville",
+          "Ovilla",
+          "Red Oak",
+          "Seagoville",
+          "The Colony",
+          "Combine WSC",
+          "Ellis County WCID #1"
+        ],
+        "citiesNote": "Dallas plus its 23 wholesale treated-water customers (2024 Long Range Water Supply Plan).",
+        "counties": [
+          "Dallas",
+          "Collin",
+          "Denton",
+          "Ellis",
+          "Kaufman",
+          "Tarrant"
+        ],
+        "parties": [
+          {
+            "name": "Dallas Water Utilities",
+            "web": "https://dallascityhall.com/departments/waterutilities/",
+            "phone": "214-651-1441 (customer service); 3-1-1 for emergencies",
+            "address": "Dallas City Hall, 1500 Marilla Street, Dallas, TX"
+          }
+        ],
+        "sources": [
+          "https://dallascityhall.com/departments/waterutilities/Pages/water_utilities_contacts.aspx",
+          "https://dallascityhall.com/departments/waterutilities/DCH%20Documents/FY25%20DWU%20FACT%20SHEET_FINAL.pdf"
+        ]
+      }
     },
     "ntmwd": {
       "name": "North Texas Municipal Water District",
       "short": "NTMWD",
       "color": "#c77dff",
-      "serves": "Collin, Rockwall, Kaufman and nearby counties (about 2.2 million people)"
+      "serves": "13 member cities and 34 customers in 11 counties, more than 2.3 million people",
+      "about": {
+        "population": "More than 2.3 million people (February 2026)",
+        "cities": [
+          "Allen",
+          "Farmersville",
+          "Forney",
+          "Frisco",
+          "Garland",
+          "McKinney",
+          "Mesquite",
+          "Plano",
+          "Princeton",
+          "Richardson",
+          "Rockwall",
+          "Royse City",
+          "Wylie"
+        ],
+        "citiesNote": "The 13 member cities. Another 34 cities and utilities buy by contract, including Rowlett, Sachse, Murphy, Prosper, Melissa and Terrell.",
+        "counties": [
+          "Collin",
+          "Dallas",
+          "Denton",
+          "Fannin",
+          "Grayson",
+          "Hopkins",
+          "Hunt",
+          "Kaufman",
+          "Rains",
+          "Rockwall",
+          "Van Zandt"
+        ],
+        "parties": [
+          {
+            "name": "North Texas Municipal Water District",
+            "web": "https://www.ntmwd.com/",
+            "phone": "972-442-5405",
+            "address": "501 East Brown Street, Wylie, TX 75098"
+          }
+        ],
+        "sources": [
+          "https://www.ntmwd.com/",
+          "https://www.ntmwd.com/310/Water"
+        ]
+      }
     },
     "other": {
       "name": "Shared / other holders",
       "short": "Other",
       "color": "#b8c1cc",
-      "serves": "Denton, Upper Trinity RWD, Irving, Trinity River Authority, others"
+      "serves": "Denton County, Irving, and the Joe Pool and Lake Arlington customer cities",
+      "about": {
+        "population": null,
+        "cities": [
+          "Denton",
+          "Lewisville",
+          "Flower Mound",
+          "Corinth",
+          "Highland Village",
+          "Irving",
+          "Bedford",
+          "Colleyville",
+          "Euless",
+          "Grapevine",
+          "North Richland Hills",
+          "Midlothian",
+          "Grand Prairie"
+        ],
+        "citiesNote": "Upper Trinity RWD members, Irving, and Trinity River Authority water customers.",
+        "counties": [
+          "Denton",
+          "Tarrant",
+          "Dallas",
+          "Ellis",
+          "Collin (part)"
+        ],
+        "parties": [
+          {
+            "name": "Trinity River Authority",
+            "web": "https://www.trinityra.org/",
+            "phone": "817-467-4343",
+            "address": "5300 S. Collins, Arlington, TX 76018"
+          },
+          {
+            "name": "Upper Trinity Regional Water District",
+            "web": "https://utrwd.com/",
+            "phone": "(972) 219-1228",
+            "address": "900 North Kealy Avenue, Lewisville, TX 75067"
+          },
+          {
+            "name": "City of Irving Water Utilities",
+            "web": "https://irvingtx.gov/water-utilities",
+            "phone": "(972) 721-2281",
+            "address": "333 Valley View Lane, Irving, TX 75061"
+          },
+          {
+            "name": "City of Denton Water Utilities",
+            "web": "https://www.cityofdenton.com/",
+            "phone": null,
+            "address": null,
+            "unverified": true
+          }
+        ],
+        "sources": [
+          "https://trinityra.org/customers.php",
+          "https://utrwd.com/about-us/board-of-directors/",
+          "https://irvingtx.gov/water-utilities"
+        ]
+      }
     }
   },
   "reservoirs": [
@@ -1314,6 +1501,9 @@
     "08061551",
     "08053000",
     "07331600",
-    "08017410"
+    "08017410",
+    "08032000",
+    "07342500",
+    "08018500"
   ]
 }
