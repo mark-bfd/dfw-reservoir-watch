@@ -1,0 +1,1319 @@
+{
+  "_about": "DFW raw-water system model. Reservoir data: TWDB waterdatafortexas.org. River flow: USGS daily values. Ownership summaries and demand figures are approximate, from public utility descriptions; demand shares and transfer rates are MODELED estimates, editable here.",
+  "owners": {
+    "trwd": {
+      "name": "Tarrant Regional Water District",
+      "short": "TRWD",
+      "color": "#3ddc84",
+      "serves": "Fort Worth, Arlington, Mansfield, Trinity River Authority (about 2.1 million people)"
+    },
+    "dallas": {
+      "name": "Dallas Water Utilities",
+      "short": "Dallas",
+      "color": "#ff7a45",
+      "serves": "Dallas and 27 wholesale customer cities (about 2.6 million people)"
+    },
+    "ntmwd": {
+      "name": "North Texas Municipal Water District",
+      "short": "NTMWD",
+      "color": "#c77dff",
+      "serves": "Collin, Rockwall, Kaufman and nearby counties (about 2.2 million people)"
+    },
+    "other": {
+      "name": "Shared / other holders",
+      "short": "Other",
+      "color": "#b8c1cc",
+      "serves": "Denton, Upper Trinity RWD, Irving, Trinity River Authority, others"
+    }
+  },
+  "reservoirs": [
+    {
+      "id": "bridgeport",
+      "name": "Lake Bridgeport",
+      "owner": "trwd",
+      "lat": 33.22,
+      "lon": -97.86,
+      "rights": "Owned by TRWD. Top of the West Fork chain: releases flow down the West Fork to Eagle Mountain Lake.",
+      "in": [
+        [
+          "08042800",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "08044500",
+          1
+        ],
+        [
+          "08044000",
+          -1
+        ]
+      ]
+    },
+    {
+      "id": "eagle-mountain",
+      "name": "Eagle Mountain Lake",
+      "owner": "trwd",
+      "lat": 32.91,
+      "lon": -97.47,
+      "rights": "Owned by TRWD. Feeds Fort Worth's Eagle Mountain treatment plant and releases into Lake Worth.",
+      "in": [
+        [
+          "08044500",
+          1
+        ],
+        [
+          "08044800",
+          1
+        ]
+      ],
+      "out": [],
+      "label": "left"
+    },
+    {
+      "id": "worth",
+      "name": "Lake Worth",
+      "owner": "trwd",
+      "lat": 32.81,
+      "lon": -97.41,
+      "rights": "Owned by the City of Fort Worth; refilled by Eagle Mountain releases. Supplies Fort Worth's Holly plants.",
+      "in": [],
+      "out": [
+        [
+          "08045550",
+          1
+        ]
+      ],
+      "label": "left"
+    },
+    {
+      "id": "benbrook",
+      "name": "Benbrook Lake",
+      "owner": "trwd",
+      "lat": 32.62,
+      "lon": -97.47,
+      "rights": "U.S. Army Corps of Engineers dam; TRWD holds the water-supply storage. Can be refilled through the east Texas pipelines.",
+      "in": [
+        [
+          "08045995",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "08047000",
+          1
+        ]
+      ],
+      "label": "left"
+    },
+    {
+      "id": "arlington",
+      "name": "Lake Arlington",
+      "owner": "trwd",
+      "lat": 32.7,
+      "lon": -97.2,
+      "rights": "Owned by the City of Arlington. Kept up by TRWD pipeline deliveries from Cedar Creek and Richland-Chambers.",
+      "in": [
+        [
+          "08048970",
+          1
+        ]
+      ],
+      "out": [],
+      "label": "below"
+    },
+    {
+      "id": "cedar-creek",
+      "name": "Cedar Creek Reservoir",
+      "owner": "trwd",
+      "lat": 32.3,
+      "lon": -96.14,
+      "rights": "Owned by TRWD. Water is pumped west through the Cedar Creek pipeline and the Integrated Pipeline to Lake Arlington and Fort Worth (about 80 miles). Spills to the Trinity only when full.",
+      "in": [
+        [
+          "08062800",
+          1
+        ],
+        [
+          "08062895",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "08062650",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "richland-chambers",
+      "name": "Richland-Chambers Reservoir",
+      "owner": "trwd",
+      "lat": 31.99,
+      "lon": -96.3,
+      "rights": "Owned by TRWD; its largest lake. Pumped to Lake Arlington, Benbrook and Fort Worth. The George W. Shannon wetlands return Trinity River water to it.",
+      "in": [
+        [
+          "08063460",
+          1
+        ],
+        [
+          "08064100",
+          1
+        ]
+      ],
+      "out": []
+    },
+    {
+      "id": "ray-roberts",
+      "name": "Lake Ray Roberts",
+      "owner": "dallas",
+      "lat": 33.39,
+      "lon": -97.04,
+      "rights": "Corps dam. Storage split between Dallas (about 73%) and Denton (about 27%). Dallas takes its share as releases down the Elm Fork into Lewisville.",
+      "in": [
+        [
+          "08050400",
+          1
+        ],
+        [
+          "08050800",
+          1
+        ],
+        [
+          "08050840",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "08051135",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "lewisville",
+      "name": "Lewisville Lake",
+      "owner": "dallas",
+      "lat": 33.12,
+      "lon": -97.0,
+      "rights": "Corps dam. Water-supply storage held mostly by Dallas, with Denton and Upper Trinity RWD. Irving's Chapman water arrives here by pipeline. Releases feed Dallas's Elm Fork and Bachman plants.",
+      "in": [
+        [
+          "08051135",
+          1
+        ],
+        [
+          "08051500",
+          1
+        ],
+        [
+          "08052700",
+          1
+        ],
+        [
+          "08052780",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "08053000",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "grapevine",
+      "name": "Grapevine Lake",
+      "owner": "dallas",
+      "lat": 32.98,
+      "lon": -97.07,
+      "rights": "Corps dam. Dallas holds most of the water-supply storage; Grapevine and the Park Cities hold the rest. Releases run down Denton Creek to the Elm Fork.",
+      "in": [
+        [
+          "08053500",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "08055000",
+          1
+        ]
+      ],
+      "label": "left"
+    },
+    {
+      "id": "ray-hubbard",
+      "name": "Lake Ray Hubbard",
+      "owner": "dallas",
+      "lat": 32.87,
+      "lon": -96.53,
+      "rights": "Owned by the City of Dallas. Supplies the East Side treatment plant together with water piped from Tawakoni and Fork.",
+      "in": [
+        [
+          "08061000",
+          1
+        ],
+        [
+          "08061540",
+          1
+        ],
+        [
+          "08061548",
+          1
+        ],
+        [
+          "08061480",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "08061551",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "tawakoni",
+      "name": "Lake Tawakoni",
+      "owner": "dallas",
+      "lat": 32.89,
+      "lon": -95.97,
+      "rights": "Sabine River Authority lake. Dallas holds most of the yield by contract and pipes it west to its East Side plant; NTMWD and local cities hold smaller contracts.",
+      "in": [
+        [
+          "08017200",
+          1
+        ],
+        [
+          "08017300",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "08017410",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fork",
+      "name": "Lake Fork",
+      "owner": "dallas",
+      "lat": 32.85,
+      "lon": -95.58,
+      "rights": "Sabine River Authority lake. Dallas holds a contract for about 120,000 acre-feet per year, pumped to the East Side plant.",
+      "in": [],
+      "out": []
+    },
+    {
+      "id": "palestine",
+      "name": "Lake Palestine",
+      "owner": "dallas",
+      "lat": 32.2,
+      "lon": -95.48,
+      "rights": "Upper Neches River MWA lake. Dallas holds a contract for about 114,000 acre-feet per year, to arrive through the Integrated Pipeline connection (not yet in service).",
+      "in": [],
+      "out": [
+        [
+          "08032000",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "joe-pool",
+      "name": "Joe Pool Lake",
+      "owner": "other",
+      "lat": 32.62,
+      "lon": -97.03,
+      "rights": "Corps dam. Trinity River Authority holds the water-supply storage for Midlothian, Grand Prairie, Cedar Hill and Duncanville.",
+      "in": [
+        [
+          "08049580",
+          1
+        ],
+        [
+          "08049700",
+          1
+        ]
+      ],
+      "out": []
+    },
+    {
+      "id": "lavon",
+      "name": "Lavon Lake",
+      "owner": "ntmwd",
+      "lat": 33.06,
+      "lon": -96.48,
+      "rights": "Corps dam; NTMWD's main supply for the Wylie plants. Refilled by pipelines from Texoma and Jim Chapman and by East Fork wetland reuse water.",
+      "in": [
+        [
+          "08059000",
+          1
+        ],
+        [
+          "08059400",
+          1
+        ],
+        [
+          "08059350",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "08061000",
+          1
+        ]
+      ],
+      "label": "right"
+    },
+    {
+      "id": "texoma",
+      "name": "Lake Texoma",
+      "owner": "ntmwd",
+      "lat": 33.86,
+      "lon": -96.72,
+      "rights": "Corps dam on the Red River, shared with Oklahoma. NTMWD holds the largest Texas-side right (about 197,000 acre-feet per year), piped to Lavon. Salty water limits how much can be used. Excluded from the regional total because of its size.",
+      "in": [],
+      "out": [
+        [
+          "07331600",
+          1
+        ]
+      ],
+      "excludeFromTotals": true
+    },
+    {
+      "id": "jim-chapman",
+      "name": "Jim Chapman Lake",
+      "owner": "ntmwd",
+      "lat": 33.32,
+      "lon": -95.7,
+      "rights": "Corps dam (Cooper Lake). NTMWD and the City of Irving hold most of the storage; both pipe it west (NTMWD to Lavon, Irving to Lewisville).",
+      "in": [
+        [
+          "07342470",
+          1
+        ],
+        [
+          "07342480",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "07342500",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bois-darc",
+      "name": "Bois d'Arc Lake",
+      "owner": "ntmwd",
+      "lat": 33.66,
+      "lon": -96.02,
+      "rights": "Owned by NTMWD; the first major new Texas reservoir in 30 years (filled 2021-2022). Supplies the Leonard treatment plant.",
+      "in": [
+        [
+          "07332605",
+          1
+        ]
+      ],
+      "out": [
+        [
+          "07332622",
+          1
+        ]
+      ]
+    }
+  ],
+  "customers": [
+    {
+      "id": "fortworth",
+      "name": "Fort Worth",
+      "owner": "trwd",
+      "lat": 32.76,
+      "lon": -97.35,
+      "avgMgd": 230,
+      "note": "Fort Worth retail and wholesale demand. Split across sources is a modeled estimate.",
+      "sources": [
+        [
+          "eagle-mountain",
+          0.25
+        ],
+        [
+          "worth",
+          0.15
+        ],
+        [
+          "benbrook",
+          0.1
+        ],
+        [
+          "cedar-creek",
+          0.25
+        ],
+        [
+          "richland-chambers",
+          0.25
+        ]
+      ],
+      "label": "left"
+    },
+    {
+      "id": "arlington-city",
+      "name": "Arlington",
+      "owner": "trwd",
+      "lat": 32.83,
+      "lon": -97.12,
+      "avgMgd": 55,
+      "note": "Arlington's plants draw from Lake Arlington.",
+      "sources": [
+        [
+          "arlington",
+          1.0
+        ]
+      ],
+      "label": "above"
+    },
+    {
+      "id": "mansfield",
+      "name": "Mansfield + TRA",
+      "owner": "trwd",
+      "lat": 32.52,
+      "lon": -97.2,
+      "avgMgd": 45,
+      "note": "Served from the TRWD east Texas pipelines.",
+      "sources": [
+        [
+          "cedar-creek",
+          0.5
+        ],
+        [
+          "richland-chambers",
+          0.5
+        ]
+      ],
+      "label": "left"
+    },
+    {
+      "id": "dallas-city",
+      "name": "Dallas",
+      "owner": "dallas",
+      "lat": 32.78,
+      "lon": -96.8,
+      "avgMgd": 400,
+      "note": "Dallas Water Utilities total production (retail + wholesale). Split across sources is a modeled estimate.",
+      "sources": [
+        [
+          "lewisville",
+          0.3
+        ],
+        [
+          "grapevine",
+          0.08
+        ],
+        [
+          "ray-hubbard",
+          0.15
+        ],
+        [
+          "tawakoni",
+          0.32
+        ],
+        [
+          "fork",
+          0.15
+        ]
+      ]
+    },
+    {
+      "id": "ntmwd-plants",
+      "name": "NTMWD (Wylie + Leonard)",
+      "owner": "ntmwd",
+      "lat": 33.0,
+      "lon": -96.68,
+      "avgMgd": 400,
+      "note": "NTMWD treated-water production. Split across sources is a modeled estimate.",
+      "sources": [
+        [
+          "lavon",
+          0.82
+        ],
+        [
+          "bois-darc",
+          0.18
+        ]
+      ],
+      "label": "below"
+    },
+    {
+      "id": "denton",
+      "name": "Denton + Upper Trinity",
+      "owner": "other",
+      "lat": 33.25,
+      "lon": -97.33,
+      "avgMgd": 50,
+      "note": "Denton and Upper Trinity RWD.",
+      "sources": [
+        [
+          "lewisville",
+          0.5
+        ],
+        [
+          "ray-roberts",
+          0.5
+        ]
+      ],
+      "label": "left"
+    },
+    {
+      "id": "irving",
+      "name": "Irving",
+      "owner": "other",
+      "lat": 32.86,
+      "lon": -96.96,
+      "avgMgd": 30,
+      "note": "Irving treats its Chapman water after it reaches Lewisville.",
+      "sources": [
+        [
+          "lewisville",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "joe-pool-users",
+      "name": "Midlothian / Grand Prairie",
+      "owner": "other",
+      "lat": 32.42,
+      "lon": -96.93,
+      "avgMgd": 10,
+      "note": "Joe Pool customers through TRA.",
+      "sources": [
+        [
+          "joe-pool",
+          1.0
+        ]
+      ],
+      "label": "below"
+    }
+  ],
+  "transfers": [
+    {
+      "from": "cedar-creek",
+      "to": "arlington",
+      "avgMgd": 30,
+      "owner": "trwd",
+      "name": "Cedar Creek pipeline to Lake Arlington"
+    },
+    {
+      "from": "richland-chambers",
+      "to": "arlington",
+      "avgMgd": 30,
+      "owner": "trwd",
+      "name": "Richland-Chambers pipeline to Lake Arlington"
+    },
+    {
+      "from": "texoma",
+      "to": "lavon",
+      "avgMgd": 70,
+      "owner": "ntmwd",
+      "name": "Texoma pipeline to Lavon (via Sister Grove Creek)"
+    },
+    {
+      "from": "jim-chapman",
+      "to": "lavon",
+      "avgMgd": 40,
+      "owner": "ntmwd",
+      "name": "Chapman pipeline to Lavon"
+    },
+    {
+      "from": "jim-chapman",
+      "to": "lewisville",
+      "avgMgd": 20,
+      "owner": "other",
+      "name": "Irving's Chapman pipeline to Lewisville"
+    },
+    {
+      "from": "wetland",
+      "to": "lavon",
+      "avgMgd": 60,
+      "owner": "ntmwd",
+      "name": "East Fork wetland reuse to Lavon"
+    },
+    {
+      "from": "palestine",
+      "to": "dallas-city",
+      "avgMgd": 0,
+      "owner": "dallas",
+      "name": "Integrated Pipeline: Palestine connection (planned)",
+      "planned": true
+    }
+  ],
+  "extraNodes": [
+    {
+      "id": "wetland",
+      "name": "John Bunker Sands Wetland",
+      "owner": "ntmwd",
+      "lat": 32.69,
+      "lon": -96.43
+    }
+  ],
+  "seasonal": [
+    0.82,
+    0.82,
+    0.87,
+    0.95,
+    1.02,
+    1.15,
+    1.3,
+    1.32,
+    1.18,
+    1.02,
+    0.88,
+    0.82
+  ],
+  "evapInchesPerMonth": [
+    2.2,
+    2.8,
+    4.2,
+    5.2,
+    6.0,
+    7.8,
+    9.0,
+    8.6,
+    6.6,
+    4.8,
+    3.0,
+    2.2
+  ],
+  "rivers": [
+    {
+      "name": "West Fork Trinity",
+      "points": [
+        [
+          "pt",
+          33.29,
+          -98.08,
+          "08042800"
+        ],
+        [
+          "res",
+          "bridgeport"
+        ],
+        [
+          "pt",
+          33.085,
+          -97.559,
+          "08044500"
+        ],
+        [
+          "res",
+          "eagle-mountain"
+        ],
+        [
+          "res",
+          "worth"
+        ],
+        [
+          "pt",
+          32.76,
+          -97.404,
+          "08045550"
+        ],
+        [
+          "pt",
+          32.761,
+          -97.333,
+          "08048000"
+        ],
+        [
+          "pt",
+          32.752,
+          -97.289,
+          "08048543"
+        ],
+        [
+          "pt",
+          32.788,
+          -97.14,
+          "08049300"
+        ],
+        [
+          "pt",
+          32.763,
+          -96.994,
+          "08049500"
+        ],
+        [
+          "pt",
+          32.775,
+          -96.822,
+          "08057000"
+        ]
+      ]
+    },
+    {
+      "name": "Big Sandy Creek",
+      "points": [
+        [
+          "pt",
+          33.232,
+          -97.695,
+          "08044000"
+        ],
+        [
+          "pt",
+          33.13,
+          -97.6,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "Clear Fork Trinity",
+      "points": [
+        [
+          "pt",
+          32.74,
+          -97.652,
+          "08045850"
+        ],
+        [
+          "pt",
+          32.653,
+          -97.586,
+          "08045995"
+        ],
+        [
+          "res",
+          "benbrook"
+        ],
+        [
+          "pt",
+          32.665,
+          -97.442,
+          "08047000"
+        ],
+        [
+          "pt",
+          32.732,
+          -97.359,
+          "08047500"
+        ],
+        [
+          "pt",
+          32.761,
+          -97.333,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "Village Creek",
+      "points": [
+        [
+          "pt",
+          32.603,
+          -97.265,
+          "08048970"
+        ],
+        [
+          "res",
+          "arlington"
+        ],
+        [
+          "pt",
+          32.775,
+          -97.17,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "Mountain Creek",
+      "points": [
+        [
+          "pt",
+          32.491,
+          -97.123,
+          "08049580"
+        ],
+        [
+          "res",
+          "joe-pool"
+        ],
+        [
+          "pt",
+          32.75,
+          -96.926,
+          "08050100"
+        ],
+        [
+          "pt",
+          32.77,
+          -96.9,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "Walnut Creek",
+      "points": [
+        [
+          "pt",
+          32.581,
+          -97.102,
+          "08049700"
+        ],
+        [
+          "res",
+          "joe-pool"
+        ]
+      ]
+    },
+    {
+      "name": "Elm Fork Trinity",
+      "points": [
+        [
+          "pt",
+          33.624,
+          -97.156,
+          "08050400"
+        ],
+        [
+          "res",
+          "ray-roberts"
+        ],
+        [
+          "pt",
+          33.35,
+          -97.036,
+          "08051135"
+        ],
+        [
+          "res",
+          "lewisville"
+        ],
+        [
+          "pt",
+          33.046,
+          -96.961,
+          "08053000"
+        ],
+        [
+          "pt",
+          32.966,
+          -96.944,
+          "08055500"
+        ],
+        [
+          "pt",
+          32.873,
+          -96.931,
+          "08055560"
+        ],
+        [
+          "pt",
+          32.775,
+          -96.822,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "Clear Creek",
+      "points": [
+        [
+          "pt",
+          33.336,
+          -97.179,
+          "08051500"
+        ],
+        [
+          "res",
+          "lewisville"
+        ]
+      ]
+    },
+    {
+      "name": "Little Elm Creek",
+      "points": [
+        [
+          "pt",
+          33.283,
+          -96.893,
+          "08052700"
+        ],
+        [
+          "res",
+          "lewisville"
+        ]
+      ]
+    },
+    {
+      "name": "Denton Creek",
+      "points": [
+        [
+          "pt",
+          33.119,
+          -97.291,
+          "08053500"
+        ],
+        [
+          "res",
+          "grapevine"
+        ],
+        [
+          "pt",
+          32.987,
+          -97.013,
+          "08055000"
+        ],
+        [
+          "pt",
+          32.98,
+          -96.95,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "East Fork Trinity",
+      "points": [
+        [
+          "pt",
+          33.204,
+          -96.596,
+          "08059000"
+        ],
+        [
+          "res",
+          "lavon"
+        ],
+        [
+          "pt",
+          33.024,
+          -96.476,
+          "08061000"
+        ],
+        [
+          "res",
+          "ray-hubbard"
+        ],
+        [
+          "pt",
+          32.799,
+          -96.494,
+          "08061551"
+        ],
+        [
+          "pt",
+          32.639,
+          -96.485,
+          "08062000"
+        ],
+        [
+          "pt",
+          32.43,
+          -96.47,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "Rowlett Creek",
+      "points": [
+        [
+          "pt",
+          32.96,
+          -96.614,
+          "08061540"
+        ],
+        [
+          "res",
+          "ray-hubbard"
+        ]
+      ]
+    },
+    {
+      "name": "Trinity River",
+      "points": [
+        [
+          "pt",
+          32.775,
+          -96.822,
+          "08057000"
+        ],
+        [
+          "pt",
+          32.708,
+          -96.736,
+          "08057410"
+        ],
+        [
+          "pt",
+          32.427,
+          -96.463,
+          "08062500"
+        ],
+        [
+          "pt",
+          32.148,
+          -96.102,
+          "08062700"
+        ],
+        [
+          "pt",
+          31.92,
+          -96.08,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "Cedar Creek",
+      "points": [
+        [
+          "pt",
+          32.503,
+          -96.113,
+          "08062800"
+        ],
+        [
+          "res",
+          "cedar-creek"
+        ],
+        [
+          "pt",
+          32.238,
+          -96.144,
+          "08062650"
+        ],
+        [
+          "pt",
+          32.157,
+          -96.063,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "Kings Creek",
+      "points": [
+        [
+          "pt",
+          32.556,
+          -96.339,
+          "08062895"
+        ],
+        [
+          "res",
+          "cedar-creek"
+        ]
+      ]
+    },
+    {
+      "name": "Richland Creek",
+      "points": [
+        [
+          "pt",
+          31.938,
+          -96.681,
+          "08063100"
+        ],
+        [
+          "pt",
+          31.967,
+          -96.475,
+          "08063460"
+        ],
+        [
+          "res",
+          "richland-chambers"
+        ],
+        [
+          "pt",
+          31.93,
+          -96.1,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "Chambers Creek",
+      "points": [
+        [
+          "pt",
+          32.243,
+          -96.64,
+          "08063800"
+        ],
+        [
+          "pt",
+          32.198,
+          -96.52,
+          "08064100"
+        ],
+        [
+          "res",
+          "richland-chambers"
+        ]
+      ]
+    },
+    {
+      "name": "Sabine River",
+      "points": [
+        [
+          "pt",
+          33.133,
+          -96.077,
+          "08017200"
+        ],
+        [
+          "res",
+          "tawakoni"
+        ],
+        [
+          "pt",
+          32.806,
+          -95.919,
+          "08017410"
+        ],
+        [
+          "pt",
+          32.614,
+          -95.486,
+          "08018500"
+        ],
+        [
+          "pt",
+          32.56,
+          -95.207,
+          "08019200"
+        ]
+      ]
+    },
+    {
+      "name": "South Fork Sabine",
+      "points": [
+        [
+          "pt",
+          32.898,
+          -96.253,
+          "08017300"
+        ],
+        [
+          "res",
+          "tawakoni"
+        ]
+      ]
+    },
+    {
+      "name": "Neches River",
+      "points": [
+        [
+          "res",
+          "palestine"
+        ],
+        [
+          "pt",
+          31.95,
+          -95.43,
+          "08032000"
+        ]
+      ]
+    },
+    {
+      "name": "South Sulphur River",
+      "points": [
+        [
+          "pt",
+          33.219,
+          -95.862,
+          "07342470"
+        ],
+        [
+          "res",
+          "jim-chapman"
+        ],
+        [
+          "pt",
+          33.356,
+          -95.595,
+          "07342500"
+        ]
+      ]
+    },
+    {
+      "name": "Bois d'Arc Creek",
+      "points": [
+        [
+          "pt",
+          33.576,
+          -96.156,
+          "07332605"
+        ],
+        [
+          "res",
+          "bois-darc"
+        ],
+        [
+          "pt",
+          33.744,
+          -95.961,
+          "07332622"
+        ]
+      ]
+    },
+    {
+      "name": "Red River",
+      "points": [
+        [
+          "pt",
+          33.9,
+          -97.1,
+          null
+        ],
+        [
+          "res",
+          "texoma"
+        ],
+        [
+          "pt",
+          33.819,
+          -96.563,
+          "07331600"
+        ],
+        [
+          "pt",
+          33.875,
+          -95.502,
+          "07335500"
+        ]
+      ]
+    }
+  ],
+  "keyGages": [
+    "08057000",
+    "08062700",
+    "08049500",
+    "08055500",
+    "08061551",
+    "08053000",
+    "07331600",
+    "08017410"
+  ]
+}
