@@ -152,7 +152,7 @@
   <a href="#listings"><b>1</b>Reservoir Listings</a>
   <a href="#pulse"><b>2</b>River Pulse</a>
   <a href="#system"><b>3</b>The System</a>
-  <a href="#rankings"><b>4</b>Full to Empty</a>
+  <a href="#rankings"><b>4</b>Lake Levels</a>
 </nav>
 <main>
   <div class="note" style="margin:14px 0 4px">Lake levels and river flows are measured (Texas Water Development Board, USGS). Pipeline deliveries and city use are <b>estimates from a model</b>, not utility data. Updated every 3 hours. Click a supplier row to focus the page on it; click the DFW Region row to show everything again.</div>
@@ -177,7 +177,7 @@
   </section>
 
   <section id="rankings">
-    <h2>4 · Full to empty</h2>
+    <h2>4 · Lake levels, fullest to lowest</h2>
     <div class="card rank" id="rank"></div>
   </section>
 </main>
@@ -623,7 +623,11 @@ function waterfall(items, total) {
   return s;
 }
 
+let openId = null;
 function openDetail(id) {
+  // clicking the lake that is already open closes the panel (a toggle)
+  if (openId === id && $('#drawer').classList.contains('open')) { closeDrawer(); return; }
+  openId = id;
   const r = D.reservoirs.find(x => x.id === id), o = D.owners[r.owner], b = r.balance;
   const below = r.fullPool != null ? r.fullPool - r.level : null;
   let html = `<h3>${esc(r.name)}</h3><div><span class="tag" style="color:${o.color};border-color:${o.color}">${esc(o.name)}</span></div>
@@ -666,7 +670,7 @@ function openDetail(id) {
   $('#detail').innerHTML = html;
   $('#drawer').classList.add('open');
 }
-const closeDrawer = () => $('#drawer').classList.remove('open');
+function closeDrawer() { $('#drawer').classList.remove('open'); openId = null; }
 $('#close').onclick = closeDrawer;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 // A click anywhere outside the panel closes it, unless that click opens another lake.
