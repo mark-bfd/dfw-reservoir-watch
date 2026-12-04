@@ -20,6 +20,6 @@ Ownership notes are summaries of public descriptions; contract volumes are appro
 ## Running it
 - `python scripts/fetch.py` pulls the data and writes `data/snapshot.json`.
 - `python scripts/serve.py` serves the page locally at http://127.0.0.1:7190/.
-- The hosted page is rebuilt every 3 hours by `.github/workflows/pages.yml`.
+- Live at https://dfwlakewatch.com/ , rebuilt every 3 hours by `.github/workflows/pages.yml`.
 
 Python standard library only; the page uses no outside libraries.
