@@ -76,7 +76,7 @@
   .rib-flow { fill: none; stroke: #e8f7ff; stroke-linecap: round; stroke-dasharray: 2 16; animation: flow linear infinite; opacity: .55; }
   .dials { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
   .dial { padding: 10px 12px 8px; text-align: center; }
-  .dial .g-nm { color: var(--dim); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dial .g-nm { color: #f2f7fb; font-size: 14px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dial .g-v { font-size: 19px; font-weight: 700; margin-top: -4px; }
   .dial .g-v small { font-size: 12px; color: var(--dim); font-weight: 400; }
   .dial .g-s { font-size: 12px; }
@@ -150,9 +150,9 @@
 </header>
 <nav class="tabs" id="tabs">
   <a href="#listings"><b>1</b>Reservoir Listings</a>
-  <a href="#pulse"><b>2</b>River Pulse</a>
-  <a href="#system"><b>3</b>The System</a>
-  <a href="#rankings"><b>4</b>Lake Levels</a>
+  <a href="#pulse"><b>2</b>River Watch</a>
+  <a href="#system"><b>3</b>The Lake System</a>
+  <a href="#rankings"><b>4</b>Lake Watch</a>
 </nav>
 <main>
   <div class="note" style="margin:14px 0 4px">Lake levels and river flows are measured (Texas Water Development Board, USGS). Pipeline deliveries and city use are <b>estimates from a model</b>, not utility data. Updated every 3 hours. Click a supplier row to focus the page on it; click the DFW Region row to show everything again.</div>
@@ -163,13 +163,13 @@
   </section>
 
   <section id="pulse">
-    <h2>2 · River pulse · flow today against normal for this date</h2>
+    <h2>2 · River watch · flow today against normal for this date</h2>
     <div class="card ribbon-card"><div class="cnote" style="margin:4px 0 0">The Trinity, from the top of the West Fork to Trinidad. Band thickness = flow (7-day average); tributaries join from the side. Below Dallas, much of the flow is treated wastewater returned by the cities.</div><svg id="ribbon"></svg></div>
     <div class="dials" id="dials"></div>
   </section>
 
   <section id="system">
-    <h2>3 · The system · who owns what, and where the water moves</h2>
+    <h2>3 · The lake system · who owns what, and where the water moves</h2>
     <div class="card mapwrap">
       <div class="legend" id="legend"></div>
       <svg id="map"></svg>
@@ -177,7 +177,7 @@
   </section>
 
   <section id="rankings">
-    <h2>4 · Lake levels, fullest to lowest</h2>
+    <h2>4 · Lake watch · fullest to lowest</h2>
     <div class="card rank" id="rank"></div>
   </section>
 </main>
