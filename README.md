@@ -23,3 +23,6 @@ Ownership notes are summaries of public descriptions; contract volumes are appro
 - Live at https://dfwlakewatch.com/ , rebuilt every 3 hours by `.github/workflows/pages.yml`.
 
 Python standard library only; the page uses no outside libraries.
+
+## Copyright
+© 2026 BFD-Mapping ([www.BFD-Mapping.com](https://www.bfd-mapping.com/)). All rights reserved. The page design, code and model are not licensed for reuse. Lake and river data are public records of the Texas Water Development Board and the U.S. Geological Survey.
