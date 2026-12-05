@@ -86,6 +86,18 @@
   /* 2 - river pulse */
   .ribbon-card { padding: 10px 14px 4px; }
   #ribbon { width: 100%; height: auto; display: block; }
+  /* Phone view of River Watch: the wide drawing becomes a list in river order. */
+  #ribbon-m { display: none; margin-top: 10px; }
+  .rm-h { font-size: 15px; font-weight: 800; color: var(--text); margin: 16px 0 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .rm { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; align-items: center; padding: 12px 4px; border-top: 1px solid #ffffff14; }
+  .rm.trib { border-left: 3px solid #7fd3ff55; padding-left: 10px; }
+  .rm .nm { grid-column: 1 / -1; font-size: 16px; font-weight: 700; color: #f2f7fb; }
+  .rm .sub { grid-column: 1 / -1; font-size: 13px; color: var(--dim); margin-top: -2px; }
+  .rm .dl svg { width: 140px; height: auto; }
+  .rm > div:last-child { min-width: 0; } .rm > div:last-child svg { width: 100%; max-width: 150px; height: auto; }
+  .rm .v { font-size: 22px; font-weight: 800; color: #fff; }
+  .rm .st { font-size: 14px; font-weight: 600; } .rm .now { font-size: 13px; color: #c9d6e2; margin-top: 3px; }
+  @media (max-width: 760px) { #ribbon { display: none; } #ribbon-m { display: block; } }
   .rib-flow { fill: none; stroke: #e8f7ff; stroke-linecap: round; stroke-dasharray: 2 16; animation: flow linear infinite; opacity: .55; }
   .dials { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 8px; }
   .dial svg { max-width: 100%; height: auto; }
@@ -188,7 +200,7 @@
 
   <section id="pulse">
     <h2>2 · River watch · flow today against normal for this date</h2>
-    <div class="card ribbon-card"><div class="cnote" style="margin:4px 0 0">The Trinity, from the top of the West Fork to Trinidad. Band thickness and dials = flow (7-day average); “Latest” is the newest 15-minute USGS reading (provisional). Tributaries join from the side. Below Dallas, much of the flow is treated wastewater returned by the cities.</div><svg id="ribbon"></svg></div>
+    <div class="card ribbon-card"><div class="cnote" style="margin:4px 0 0">The Trinity, from the top of the West Fork to Trinidad. Band thickness and dials = flow (7-day average); “Latest” is the newest 15-minute USGS reading (provisional). Tributaries join from the side. Below Dallas, much of the flow is treated wastewater returned by the cities.</div><svg id="ribbon"></svg><div id="ribbon-m"></div></div>
   </section>
 
   <section id="system">
@@ -504,6 +516,37 @@ function renderRibbon() {
 
 /* Several inflow gauges read as one: flows add, and so do their normals for this date.
    Gauges with no recent value are left out; count says how many reported. */
+// Phone view: the same gauges as the drawing, one per row, in the order the water flows.
+function renderRibbonMobile() {
+  const host = $('#ribbon-m'); if (!host) return;
+  const row = (g, name, sub, cls = '') => {
+    if (!g) return `<div class="rm ${cls}"><div class="nm">${esc(name)}</div><div class="sub">${esc(sub || 'No reading')}</div></div>`;
+    const nc = normalClass(g);
+    let now = '';
+    if (g.now) {
+      const r = g.avg7 ? g.now.cfs / g.avg7 : 1, arrow = r > 1.15 ? '▲ ' : r < .85 ? '▼ ' : '';
+      const when = new Date(g.now.time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' });
+      now = `<div class="now">${arrow}Latest ${fmt(g.now.cfs)} cfs at ${when}</div>`;
+    }
+    return `<div class="rm ${cls}"><div class="nm">${esc(name)}</div>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}
+      <div class="dl">${dial(g)}</div>
+      <div><div class="v">${fmt(g.avg7)} cfs</div><div class="st" style="color:${nc.color}">${nc.label}${g.pctNormal != null ? ` · ${g.pctNormal}% of median` : ''}</div>${now}
+      <div style="margin-top:4px">${sparkline(g.series.map(x => x[1]), 150, 20, '#6f8aa0')}</div></div></div>`;
+  };
+  let h = '<div class="rm-h">Down the Trinity</div>';
+  STEM.forEach(([site, name], i) => {
+    h += row(D.gages[site], name, i === 0 ? 'Top of the West Fork' : '');
+    for (const tr of TRIBS.filter(x => x.seg === i)) h += row(D.gages[tr.site], `${tr.name} joins`, 'Tributary', 'trib');
+  });
+  h += '<div class="rm-h">Lakes outside the Trinity</div><div class="cnote" style="margin:0 0 6px">These lakes sit on other rivers; pipelines bring their water in. Each gauge is the river flowing into the lake.</div>';
+  for (const o of OUTSIDE_LAKES) {
+    const lakes = o.ids.map(id => D.reservoirs.find(r => r.id === id)).filter(Boolean);
+    const sub = `${o.pipe} · ${lakes.map(r => `${r.name} ${Math.round(r.pct)}% full`).join(' · ')}`;
+    h += row(o.inflow.length ? combineGages(o.inflow) : null, o.title, o.inflow.length ? `${sub} · ${o.gauge}` : `${sub} · ${o.gauge}`);
+  }
+  host.innerHTML = h;
+}
+
 function combineGages(sites) {
   const gs = sites.map(s => D.gages[s]).filter(g => g && g.avg7 != null);
   if (!gs.length) return null;
@@ -849,7 +892,7 @@ async function load() {
   D = await res.json();
   const latest = D.reservoirs.map(r => r.date).filter(Boolean).sort().pop();
   $('#asof').textContent = `Lake data through ${latest} · refreshed ${new Date(D.generated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}`;
-  renderDistricts(); renderRibbon(); renderDials(); renderLegend(); renderMap(); renderRank(); renderFoot();
+  renderDistricts(); renderRibbon(); renderRibbonMobile(); renderDials(); renderLegend(); renderMap(); renderRank(); renderFoot();
 }
 if (!['127.0.0.1', 'localhost'].includes(location.hostname)) $('#refresh').style.display = 'none';  // static host: data refreshes on schedule
 $('#refresh').onclick = async () => { const b = $('#refresh'); b.disabled = true; b.textContent = 'Refreshing…';
