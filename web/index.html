@@ -176,7 +176,7 @@
 
   <section id="pulse">
     <h2>2 · River watch · flow today against normal for this date</h2>
-    <div class="card ribbon-card"><div class="cnote" style="margin:4px 0 0">The Trinity, from the top of the West Fork to Trinidad. Band thickness = flow (7-day average); tributaries join from the side. Below Dallas, much of the flow is treated wastewater returned by the cities.</div><svg id="ribbon"></svg></div>
+    <div class="card ribbon-card"><div class="cnote" style="margin:4px 0 0">The Trinity, from the top of the West Fork to Trinidad. Band thickness and dials = flow (7-day average); “Latest” is the newest 15-minute USGS reading (provisional). Tributaries join from the side. Below Dallas, much of the flow is treated wastewater returned by the cities.</div><svg id="ribbon"></svg></div>
   </section>
 
   <section id="system">
@@ -358,9 +358,9 @@ const TRIBS = [
 // Lakes on other rivers. Each pipe rises through the gap between two station columns (gapX) to where its water
 // reaches the Trinity; lane = the height where it turns from its card toward that gap.
 const OUTSIDE_LAKES = [
-  { x: 464, ids: ['palestine'], title: 'Lake Palestine', pipe: 'Planned pipeline to Dallas', inflow: [], gauge: 'Flow in: not measured', owner: 'dallas', planned: true, lane: 572, gapX: 853 },
-  { x: 660, ids: ['tawakoni', 'fork'], title: 'Tawakoni + Lake Fork', pipe: 'Piped to Dallas', inflow: ['08017200', '08017300'], gauge: 'Flow into Tawakoni', note: 'Lake Fork: no inflow gauge', owner: 'dallas', lane: 586, gapX: 858 },
-  { x: 856, ids: ['jim-chapman'], title: 'Jim Chapman Lake', pipe: 'Piped to Lavon Lake', inflow: ['07342470', '07342480'], gauge: 'Flow into Chapman', owner: 'ntmwd', lane: 600, gapX: 1049 },
+  { x: 464, ids: ['palestine'], title: 'Lake Palestine', pipe: 'Planned pipeline to Dallas', inflow: [], gauge: 'Flow in: not measured', owner: 'dallas', planned: true, lane: 592, gapX: 853 },
+  { x: 660, ids: ['tawakoni', 'fork'], title: 'Tawakoni + Lake Fork', pipe: 'Piped to Dallas', inflow: ['08017200', '08017300'], gauge: 'Flow into Tawakoni', note: 'Lake Fork: no inflow gauge', owner: 'dallas', lane: 606, gapX: 858 },
+  { x: 856, ids: ['jim-chapman'], title: 'Jim Chapman Lake', pipe: 'Piped to Lavon Lake', inflow: ['07342470', '07342480'], gauge: 'Flow into Chapman', owner: 'ntmwd', lane: 620, gapX: 1049 },
   { x: 1052, ids: ['texoma'], title: 'Lake Texoma', pipe: 'Piped to Lavon Lake', inflow: ['07316000', '07331000'], gauge: 'Flow into Texoma: Red + Washita', owner: 'ntmwd', lane: null, gapX: 1055 }];
 const LAKES_ON_STEM = [{ id: 'bridgeport', x: 80, short: 'Bridgeport' }, { id: 'eagle-mountain', seg: 0, at: .2, short: 'Eagle Mtn' },
   { id: 'worth', seg: 0, at: .45, short: 'Worth' }];
@@ -380,7 +380,7 @@ function normalClass(g) {
 
 function renderRibbon() {
   const svg = $('#ribbon'), W = 1240, cy = 175, x0 = 170, x1 = W - 90;
-  const COL = { name: 370, dial: 380, value: 497, status: 516, spark: 525 }, colEnd = 555, H = 895, CARD = 620;
+  const COL = { name: 370, dial: 380, value: 497, status: 516, now: 536, spark: 545 }, colEnd = 575, H = 935, CARD = 640;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = '';
   const defs = svgEl('defs', {}, svg);
   const gr = svgEl('linearGradient', { id: 'rib', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
@@ -451,6 +451,7 @@ function renderRibbon() {
       `${fmt(s.g.avg7)} cfs`;
     svgEl('text', { x: s.x, y: COL.status, 'text-anchor': 'middle', fill: nc.color, 'font-size': 12, 'font-weight': 600 }, col).textContent =
       `${nc.label}${s.g.pctNormal != null ? ` · ${s.g.pctNormal}% of median` : ''}`;
+    nowLine(col, s.x, COL.now, s.g);
     col.insertAdjacentHTML('beforeend', sparkline(s.g.series.map(x => x[1]), 150, 20, '#6f8aa0').replace('<svg ', `<svg x="${s.x - 75}" y="${COL.spark}" `));
   }
   // Explanation for the row of outside lakes
@@ -474,13 +475,14 @@ function renderRibbon() {
       why.forEach((s, i) => svgEl('text', { x: o.x, y: CARD + 135 + i * 18, 'text-anchor': 'middle', fill: '#9fb3c6', 'font-size': 13 }, card).textContent = s);
       continue;
     }
-    if (o.note) svgEl('text', { x: o.x, y: CARD + 262, 'text-anchor': 'middle', fill: '#9fb3c6', 'font-size': 11 }, card).textContent = o.note;
+    if (o.note) svgEl('text', { x: o.x, y: CARD + 282, 'text-anchor': 'middle', fill: '#9fb3c6', 'font-size': 11 }, card).textContent = o.note;
     const nc = normalClass(g);
     card.insertAdjacentHTML('beforeend', dial(g).replace('<svg ', `<svg x="${o.x - 85}" y="${CARD + 86}" `));
     svgEl('text', { x: o.x, y: CARD + 198, 'text-anchor': 'middle', fill: '#fff', 'font-size': 17, 'font-weight': 700 }, card).textContent = `${fmt(g.avg7)} cfs`;
     svgEl('text', { x: o.x, y: CARD + 217, 'text-anchor': 'middle', fill: nc.color, 'font-size': 12, 'font-weight': 600 }, card).textContent =
       `${nc.label}${g.pctNormal != null ? ` · ${g.pctNormal}% of median` : ''}`;
-    card.insertAdjacentHTML('beforeend', sparkline(g.series.map(x => x[1]), 150, 20, '#6f8aa0').replace('<svg ', `<svg x="${o.x - 75}" y="${CARD + 228}" `));
+    nowLine(card, o.x, CARD + 236, g);
+    card.insertAdjacentHTML('beforeend', sparkline(g.series.map(x => x[1]), 150, 20, '#6f8aa0').replace('<svg ', `<svg x="${o.x - 75}" y="${CARD + 246}" `));
   }
 }
 
@@ -493,8 +495,18 @@ function combineGages(sites) {
   const normal = gs.every(g => g.normal) ? Object.fromEntries(['p25', 'p50', 'p75'].map(k => [k, gs.reduce((a, g) => a + g.normal[k], 0)])) : null;
   const byDate = new Map();
   for (const g of gs) for (const [d, v] of g.series) if (v != null) byDate.set(d, (byDate.get(d) ?? 0) + v);
+  const now = gs.every(g => g.now) ? { cfs: gs.reduce((a, g) => a + g.now.cfs, 0), time: gs.map(g => g.now.time).sort()[0] } : null;
   return { avg7, normal, pctNormal: normal && normal.p50 > 0 ? Math.round(100 * avg7 / normal.p50) : null,
-    series: [...byDate].sort(), count: gs.length };
+    series: [...byDate].sort(), count: gs.length, now };
+}
+
+// The newest 15-minute reading, with an arrow when it is well above or below the 7-day average.
+function nowLine(parent, x, y, g) {
+  const n = g.now; if (!n) return;
+  const r = g.avg7 ? n.cfs / g.avg7 : 1, arrow = r > 1.15 ? '▲ ' : r < .85 ? '▼ ' : '';
+  const when = new Date(n.time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' });
+  svgEl('text', { x, y, 'text-anchor': 'middle', fill: arrow === '▲ ' ? '#7fd3ff' : arrow ? '#e8c766' : '#c9d6e2', 'font-size': 11.5 }, parent)
+    .textContent = `${arrow}Latest ${fmt(n.cfs)} cfs at ${when}`;
 }
 
 /* Semicircle dial. The needle uses the gage's own history for today's date:

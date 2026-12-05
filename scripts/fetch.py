@@ -108,6 +108,30 @@ def fetch_gages(sites: list[str]) -> dict[str, dict]:
     return out
 
 
+IV_URL = "https://waterservices.usgs.gov/nwis/iv/?format=json&sites={sites}&parameterCd=00060&period=PT12H&siteStatus=all"
+
+
+def fetch_now(sites: list[str]) -> dict[str, dict]:
+    """Most recent 15-minute flow reading per gauge (provisional USGS data), with its time."""
+    try:
+        raw = json.loads(get(IV_URL.format(sites=",".join(sorted(sites))), timeout=90))
+    except Exception as e:
+        print(f"latest readings unavailable: {e}")
+        return {}
+    out = {}
+    for ts in raw["value"]["timeSeries"]:
+        site = ts["sourceInfo"]["siteCode"][0]["value"]
+        for v in reversed(ts["values"][0]["value"]):
+            try:
+                q = float(v["value"])
+            except ValueError:
+                continue
+            if q >= 0:
+                out[site] = {"cfs": q, "time": v["dateTime"]}
+                break
+    return out
+
+
 STAT_URL = ("https://waterservices.usgs.gov/nwis/stat/?format=rdb&sites={sites}"
             "&statReportType=daily&statTypeCd=median,p25,p75&parameterCd=00060")
 
@@ -179,6 +203,10 @@ def main() -> int:
     for rv in cfg["rivers"]:
         sites.update(p[3] for p in rv["points"] if p[0] == "pt" and p[3])
     gages = fetch_gages(sorted(sites))
+    now = fetch_now(sorted(gages))
+    for site, n in now.items():
+        if site in gages:
+            gages[site]["now"] = n
     normals = fetch_normals(sorted(gages), today)
     for site, g in gages.items():
         n = normals.get(site)
@@ -281,7 +309,29 @@ def main() -> int:
     tmp.replace(DATA / "snapshot.json")
     bad = [r["id"] for r in reservoirs if r["status"] != "live"]
     print(f"snapshot written: {len(reservoirs)} reservoirs, {len(gages)} gages; not live: {bad or 'none'}")
+    write_health(reservoirs, gages, today)
     return 0
+
+
+def write_health(reservoirs, gages, today) -> None:
+    """Record anything that would leave the page showing old or missing data. The page still publishes;
+    the workflow's last step reads this file and fails the run (GitHub then emails the owner) if problems is not empty."""
+    problems = []
+    for r in reservoirs:
+        if r["status"] != "live":
+            problems.append(f"{r['name']}: lake level not fetched this run ({r['status']})")
+        elif r.get("date") and (today - date.fromisoformat(r["date"])).days > 3:
+            problems.append(f"{r['name']}: newest lake level is from {r['date']}")
+    stale = [s for s, g in gages.items() if not g.get("latestDate") or (today - date.fromisoformat(g["latestDate"])).days > 3]
+    if len(stale) > len(gages) // 4:
+        problems.append(f"{len(stale)} of {len(gages)} river gauges have no daily value in 3 days")
+    if not any("now" in g for g in gages.values()):
+        problems.append("No latest (15-minute) gauge readings were returned")
+    (DATA / "health.json").write_text(json.dumps({"checked": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                                 "problems": problems}, indent=1), encoding="utf-8")
+    print("health:", "OK" if not problems else f"{len(problems)} problem(s)")
+    for pr in problems:
+        print("  -", pr)
 
 
 if __name__ == "__main__":

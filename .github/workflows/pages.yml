@@ -2,7 +2,7 @@ name: Refresh data and publish page
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours, at :17 past
+    - cron: "17 * * * *"   # every hour, at :17 past
   workflow_dispatch:
   push:
     branches: [master]
@@ -19,6 +19,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      problems: ${{ steps.health.outputs.problems }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,11 +28,16 @@ jobs:
           python-version: "3.12"
       - name: Pull TWDB levels and USGS flows, run the water balance
         run: python scripts/fetch.py
+      - name: Read the data health check
+        id: health
+        run: |
+          python -c "import json; p=json.load(open('data/health.json'))['problems']; print('problems=' + ' | '.join(p))" >> "$GITHUB_OUTPUT"
       - name: Assemble the site
         run: |
           mkdir -p _site/data
           cp web/index.html _site/index.html
           cp data/snapshot.json _site/data/snapshot.json
+          cp data/health.json _site/data/health.json
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -45,3 +52,40 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Runs after the page is published. A failure here does not take the page down; it marks the run red,
+  # and GitHub emails the account that owns this schedule.
+  health:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail the run if the data is stale or missing
+        env:
+          PROBLEMS: ${{ needs.build.outputs.problems }}
+        run: |
+          if [ -n "$PROBLEMS" ]; then
+            echo "::error title=DFW Lake Watch data problem::$PROBLEMS"
+            exit 1
+          fi
+          echo "Data OK"
+
+  # GitHub turns off scheduled workflows in a public repository after 60 days with no commits.
+  # If the repository has been quiet for 45 days, an empty commit keeps the hourly refresh alive.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empty commit after 45 quiet days
+        run: |
+          last=$(git log -1 --format=%ct)
+          age=$(( ($(date +%s) - last) / 86400 ))
+          echo "Days since last commit: $age"
+          if [ "$age" -ge 45 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Keepalive: hourly refresh stays scheduled"
+            git push
+          fi
