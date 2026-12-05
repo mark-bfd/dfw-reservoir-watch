@@ -58,6 +58,10 @@
   .d-lakes h4, .d-about h4 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--dim); font-weight: 600; }
   .lake-item { display: grid; grid-template-columns: 1fr 90px 46px; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
   .lake-item:hover { background: #ffffff0a; }
+  .lake-head { display: grid; grid-template-columns: 1fr 90px 46px; gap: 8px; padding: 0 6px 4px; color: var(--dim); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid #ffffff14; margin-bottom: 4px; }
+  .lake-head span:last-child { text-align: right; }
+  .lake-group { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 8px 6px 2px; }
+  .level-key { color: var(--dim); font-size: 11.5px; padding: 8px 6px 0; line-height: 1.5; }
   .own-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
   .mini { height: 9px; border-radius: 5px; background: #0a1826; border: 1px solid var(--line); overflow: hidden; }
   .mini i { display: block; height: 100%; }
@@ -251,14 +255,25 @@ function sparkline(series, w = 110, h = 26, color = '#7fd3ff') {
 }
 
 /* ---------- 1. Reservoir listings ---------- */
-function lakeList(lakes) {
-  // Fullest first. Bar and number share the level colors; the dot is the owner.
-  return [...lakes].sort((a, b) => (b.pct ?? -1) - (a.pct ?? -1)).map(r => `
+// One lake row: owner dot + name, level bar, % full. Bar and number share the level colors.
+const lakeRow = r => `
     <div class="lake-item" data-opens="${r.id}" title="${esc(r.name)}: ${fmt(r.cons)} of ${fmt(r.capacity)} acre-feet">
       <span><i class="own-dot" style="background:${OWN[r.owner]}" title="${esc(D.owners[r.owner]?.short || '')}"></i>${esc(r.name)}${r.excludeFromTotals ? ' <span class="tag">not in totals</span>' : ''}</span>
       <div class="mini"><i style="width:${Math.min(100, r.pct)}%;background:${statusColor(r.pct)}"></i></div>
       <span class="p" style="color:${statusColor(r.pct)}">${Math.round(r.pct)}%</span>
-    </div>`).join('');
+    </div>`;
+const byLevel = (a, b) => (b.pct ?? -1) - (a.pct ?? -1);
+const LIST_HEAD = `<div class="lake-head"><span>Lake</span><span>Level</span><span>% full</span></div>`;
+const LEVEL_KEY = `<div class="level-key">Level colors: <b style="color:var(--good)">80% full or more</b> ·
+  <b style="color:var(--watch)">60 to 79%</b> · <b style="color:var(--low)">below 60%</b>. The dot before each name is the owner's color.</div>`;
+
+// Supplier rows: fullest first. The region row: grouped by supplier, then fullest first within each.
+function lakeList(lakes, grouped = false) {
+  if (!grouped) return LIST_HEAD + [...lakes].sort(byLevel).map(lakeRow).join('') + LEVEL_KEY;
+  return LIST_HEAD + Object.entries(D.owners).map(([oid, o]) => {
+    const own = lakes.filter(r => r.owner === oid).sort(byLevel);
+    return own.length ? `<div class="lake-group" style="color:${o.color}">${esc(o.short === 'Other' ? 'Shared / other holders' : o.short)}</div>${own.map(lakeRow).join('')}` : '';
+  }).join('') + LEVEL_KEY;
 }
 
 function aboutBlock(a, extraParties = [], compact = false) {
@@ -318,7 +333,7 @@ function renderDistricts() {
         <div class="s">Today's use: <b>${fmt(s.demandMgd)} MGD</b>${yrs ? ` · <b>${yrs}</b> yrs stored` : ''}</div>
         ${row.id ? `<div class="share" title="Share of the region's storage capacity"><i style="width:${share}%"></i></div><div class="s">${share.toFixed(0)}% of region capacity</div>` : ''}
       </div>
-      <div class="d-lakes"><h4>${row.lakes.length} lakes</h4>${lakeList(row.lakes)}</div>
+      <div class="d-lakes"><h4>${row.lakes.length} lakes</h4>${lakeList(row.lakes, row.id === null)}</div>
       <div class="d-about">${about}</div>`);
     el.onclick = e => {
       if (e.target.closest('a')) return;
