@@ -9,7 +9,7 @@
   :root {
     --bg: #07131f; --panel: #0d1e2e; --panel2: #112638; --line: #1d3a52; --text: #e6eef5; --dim: #8ea4b8;
     --water1: #5cc4ff; --water2: #1769c2; --good: #4cc76a; --watch: #f2c14e; --low: #ef6f5c;
-    --trwd: #3ddc84; --dallas: #ff7a45; --ntmwd: #c77dff; --other: #b8c1cc;
+    --trwd: #3f78f0; --dallas: #ff7a45; --ntmwd: #c77dff; --other: #b8c1cc;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; background: var(--bg); color-scheme: dark; }
@@ -200,7 +200,7 @@
 
 <script>
 const AF_GAL = 325851, MGD_AFD = 3.06889, CFS_AFD = 1.98347, CFS_MGD = 0.646317;
-const OWN = { trwd: '#3ddc84', dallas: '#ff7a45', ntmwd: '#c77dff', other: '#b8c1cc' };
+const OWN = { trwd: '#3f78f0', dallas: '#ff7a45', ntmwd: '#c77dff', other: '#b8c1cc' };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fmt = (n, d = 0) => n == null ? '–' : Number(n).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -295,7 +295,7 @@ function aboutBlock(a, extraParties = [], compact = false) {
 function renderDistricts() {
   const host = $('#districts'); host.innerHTML = '';
   const R = D.region, maxR = 105;
-  const rows = [{ id: null, name: 'DFW Region', full: `${R.count} water-supply lakes, all suppliers`, color: '#5cc4ff', stats: R,
+  const rows = [{ id: null, name: 'DFW Region', full: `${R.count} water-supply lakes, all suppliers`, color: '#b5e3ff', stats: R,
                   lakes: D.reservoirs.filter(r => r.pct != null), r: maxR }];
   for (const [id, o] of Object.entries(D.owners)) {
     if (!o.count) continue;
