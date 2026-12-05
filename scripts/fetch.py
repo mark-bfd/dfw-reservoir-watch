@@ -116,12 +116,13 @@ def fetch_normals(sites: list[str], day: date) -> dict[str, dict]:
     """Long-term 25th/50th/75th percentile flow for this calendar day, per site.
     The statistics change once a day, so they are cached by date."""
     cache = CACHE / f"normals-{day.isoformat()}.json"
-    if cache.exists():
-        return json.loads(cache.read_text(encoding="utf-8"))
+    saved = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
+    tried = set(saved.pop("_tried", [])) | set(saved)
+    todo = [s for s in sites if s not in tried]   # only gauges not looked up yet today
     out: dict[str, dict] = {}
-    for i in range(0, len(sites), 10):  # the stat service takes small batches best
+    for i in range(0, len(todo), 10):  # the stat service takes small batches best
         try:
-            text = get(STAT_URL.format(sites=",".join(sites[i:i + 10])), timeout=90)
+            text = get(STAT_URL.format(sites=",".join(todo[i:i + 10])), timeout=90)
         except Exception:
             continue
         rows = [l.split("\t") for l in text.splitlines() if l and not l.startswith("#")]
@@ -140,9 +141,10 @@ def fetch_normals(sites: list[str], day: date) -> dict[str, dict]:
                              "p75": float(r[col["p75_va"]]), "years": n}
             except (ValueError, IndexError):
                 continue
-    if out:
-        cache.write_text(json.dumps(out), encoding="utf-8")
-    return out
+    if todo:
+        merged = {**saved, **out, "_tried": sorted(tried | set(todo))}
+        cache.write_text(json.dumps(merged), encoding="utf-8")
+    return {**saved, **out}
 
 
 def gage_sum(terms, gages):

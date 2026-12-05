@@ -571,7 +571,16 @@
       "lat": 33.86,
       "lon": -96.72,
       "rights": "Corps dam on the Red River, shared with Oklahoma. NTMWD holds the largest Texas-side right (about 197,000 acre-feet per year), piped to Lavon. Salty water limits how much can be used. Excluded from the regional total because of its size.",
-      "in": [],
+      "in": [
+        [
+          "07316000",
+          1
+        ],
+        [
+          "07331000",
+          1
+        ]
+      ],
       "out": [
         [
           "07331600",

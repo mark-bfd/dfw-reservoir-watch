@@ -358,10 +358,10 @@ const TRIBS = [
 // Lakes on other rivers. Each pipe rises through the gap between two station columns (gapX) to where its water
 // reaches the Trinity; lane = the height where it turns from its card toward that gap.
 const OUTSIDE_LAKES = [
-  { x: 464, ids: ['palestine'], title: 'Lake Palestine', pipe: 'Planned pipeline to Dallas', site: '08032000', gauge: 'Neches River near Neches', owner: 'dallas', planned: true, lane: 572, gapX: 853 },
-  { x: 660, ids: ['tawakoni', 'fork'], title: 'Tawakoni + Lake Fork', pipe: 'Piped to Dallas', site: '08017410', gauge: 'Sabine River near Wills Point', owner: 'dallas', lane: 586, gapX: 858 },
-  { x: 856, ids: ['jim-chapman'], title: 'Jim Chapman Lake', pipe: 'Piped to Lavon Lake', site: '07342500', gauge: 'South Sulphur near Cooper', owner: 'ntmwd', lane: 600, gapX: 1049 },
-  { x: 1052, ids: ['texoma'], title: 'Lake Texoma', pipe: 'Piped to Lavon Lake', site: '07331600', gauge: 'Red River at Denison Dam', owner: 'ntmwd', lane: null, gapX: 1055 }];
+  { x: 464, ids: ['palestine'], title: 'Lake Palestine', pipe: 'Planned pipeline to Dallas', inflow: [], gauge: 'Flow in: not measured', owner: 'dallas', planned: true, lane: 572, gapX: 853 },
+  { x: 660, ids: ['tawakoni', 'fork'], title: 'Tawakoni + Lake Fork', pipe: 'Piped to Dallas', inflow: ['08017200', '08017300'], gauge: 'Flow into Tawakoni', note: 'Lake Fork: no inflow gauge', owner: 'dallas', lane: 586, gapX: 858 },
+  { x: 856, ids: ['jim-chapman'], title: 'Jim Chapman Lake', pipe: 'Piped to Lavon Lake', inflow: ['07342470', '07342480'], gauge: 'Flow into Chapman', owner: 'ntmwd', lane: 600, gapX: 1049 },
+  { x: 1052, ids: ['texoma'], title: 'Lake Texoma', pipe: 'Piped to Lavon Lake', inflow: ['07316000', '07331000'], gauge: 'Flow into Texoma: Red + Washita', owner: 'ntmwd', lane: null, gapX: 1055 }];
 const LAKES_ON_STEM = [{ id: 'bridgeport', x: 80, short: 'Bridgeport' }, { id: 'eagle-mountain', seg: 0, at: .2, short: 'Eagle Mtn' },
   { id: 'worth', seg: 0, at: .45, short: 'Worth' }];
 // Rivers outside the Trinity that feed DFW lakes, with the lakes on them.
@@ -371,6 +371,7 @@ const nice = s => s.replace(', TX', '').replace(/\bRv\b/g, 'River').replace(/\bn
   .replace(/\bblw\b/g, 'below').replace(/\bLk\b/g, 'Lake').replace(/^S Sulphur/, 'South Sulphur');
 
 function normalClass(g) {
+  if (g?.avg7 === 0) return { label: 'Dry (no flow)', color: 'var(--watch)' };
   if (!g?.normal || g.avg7 == null) return { label: 'No normal on record', color: 'var(--dim)' };
   if (g.avg7 < g.normal.p25) return { label: 'Below normal', color: 'var(--watch)' };
   if (g.avg7 > g.normal.p75) return { label: 'Above normal', color: 'var(--water1)' };
@@ -453,11 +454,11 @@ function renderRibbon() {
     col.insertAdjacentHTML('beforeend', sparkline(s.g.series.map(x => x[1]), 150, 20, '#6f8aa0').replace('<svg ', `<svg x="${s.x - 75}" y="${COL.spark}" `));
   }
   // Explanation for the row of outside lakes
-  const ex = ['These lakes sit on other rivers.', 'Pipelines bring their water in. It', 'reaches the Trinity through Lavon', 'Lake and the East Fork, or after use', 'in Dallas. Each dial shows that', "river's flow against its normal."];
+  const ex = ['These lakes sit on other rivers.', 'Pipelines bring their water in. It', 'reaches the Trinity through Lavon', 'Lake and the East Fork, or after use', 'in Dallas. Each dial shows the flow', 'INTO the lake against its normal', 'for this date, from the stream', 'gauges above it.'];
   svgEl('text', { x: 80, y: CARD + 22, fill: '#f2f7fb', 'font-size': 14, 'font-weight': 700 }, svg).textContent = 'Lakes outside the Trinity';
   ex.forEach((s, i) => svgEl('text', { x: 80, y: CARD + 48 + i * 18, fill: '#9fb3c6', 'font-size': 12.5 }, svg).textContent = s);
   for (const o of OUTSIDE_LAKES) {
-    const g = D.gages[o.site], lakes = o.ids.map(id => D.reservoirs.find(r => r.id === id)).filter(Boolean);
+    const g = combineGages(o.inflow), lakes = o.ids.map(id => D.reservoirs.find(r => r.id === id)).filter(Boolean);
     const card = svgEl('g', { 'data-opens': o.ids[0], style: 'cursor:pointer' }, svg);
     svgEl('rect', { x: o.x - 92, y: CARD, width: 184, height: H - CARD - 6, rx: 10, fill: '#ffffff08', stroke: OWN[o.owner], 'stroke-opacity': .55 }, card);
     svgEl('text', { x: o.x, y: CARD + 22, 'text-anchor': 'middle', fill: '#f2f7fb', 'font-size': 13.5, 'font-weight': 700 }, card).textContent = o.title;
@@ -466,15 +467,34 @@ function renderRibbon() {
     lakes.forEach((r, i) => { const sp = svgEl('tspan', { fill: statusColor(r.pct) }, lv);
       sp.textContent = `${i ? ' · ' : ''}${lakes.length > 1 ? r.name.replace('Lake ', '').replace(' Lake', '') + ' ' : ''}${Math.round(r.pct)}% full`; });
     card.addEventListener('click', () => openDetail(o.ids[0]));
-    if (!g) continue;
+    svgEl('text', { x: o.x, y: CARD + 80, 'text-anchor': 'middle', fill: '#9fb3c6', 'font-size': 11.5 }, card).textContent =
+      g && g.count < o.inflow.length ? `${o.gauge} (${g.count} of ${o.inflow.length} gauges)` : o.gauge;
+    if (!g) {
+      const why = o.inflow.length ? ['Inflow gauges have', 'no recent data'] : ['No stream gauge', 'above this lake'];
+      why.forEach((s, i) => svgEl('text', { x: o.x, y: CARD + 135 + i * 18, 'text-anchor': 'middle', fill: '#9fb3c6', 'font-size': 13 }, card).textContent = s);
+      continue;
+    }
+    if (o.note) svgEl('text', { x: o.x, y: CARD + 262, 'text-anchor': 'middle', fill: '#9fb3c6', 'font-size': 11 }, card).textContent = o.note;
     const nc = normalClass(g);
-    svgEl('text', { x: o.x, y: CARD + 80, 'text-anchor': 'middle', fill: '#9fb3c6', 'font-size': 11.5 }, card).textContent = o.gauge;
     card.insertAdjacentHTML('beforeend', dial(g).replace('<svg ', `<svg x="${o.x - 85}" y="${CARD + 86}" `));
     svgEl('text', { x: o.x, y: CARD + 198, 'text-anchor': 'middle', fill: '#fff', 'font-size': 17, 'font-weight': 700 }, card).textContent = `${fmt(g.avg7)} cfs`;
     svgEl('text', { x: o.x, y: CARD + 217, 'text-anchor': 'middle', fill: nc.color, 'font-size': 12, 'font-weight': 600 }, card).textContent =
       `${nc.label}${g.pctNormal != null ? ` · ${g.pctNormal}% of median` : ''}`;
     card.insertAdjacentHTML('beforeend', sparkline(g.series.map(x => x[1]), 150, 20, '#6f8aa0').replace('<svg ', `<svg x="${o.x - 75}" y="${CARD + 228}" `));
   }
+}
+
+/* Several inflow gauges read as one: flows add, and so do their normals for this date.
+   Gauges with no recent value are left out; count says how many reported. */
+function combineGages(sites) {
+  const gs = sites.map(s => D.gages[s]).filter(g => g && g.avg7 != null);
+  if (!gs.length) return null;
+  const avg7 = gs.reduce((a, g) => a + g.avg7, 0);
+  const normal = gs.every(g => g.normal) ? Object.fromEntries(['p25', 'p50', 'p75'].map(k => [k, gs.reduce((a, g) => a + g.normal[k], 0)])) : null;
+  const byDate = new Map();
+  for (const g of gs) for (const [d, v] of g.series) if (v != null) byDate.set(d, (byDate.get(d) ?? 0) + v);
+  return { avg7, normal, pctNormal: normal && normal.p50 > 0 ? Math.round(100 * avg7 / normal.p50) : null,
+    series: [...byDate].sort(), count: gs.length };
 }
 
 /* Semicircle dial. The needle uses the gage's own history for today's date:
