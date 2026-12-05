@@ -8,7 +8,7 @@
 <style>
   :root {
     --bg: #07131f; --panel: #0d1e2e; --panel2: #112638; --line: #1d3a52; --text: #e6eef5; --dim: #8ea4b8;
-    --water1: #5cc4ff; --water2: #1769c2; --good: #4fc3f7; --watch: #f2c14e; --low: #ef6f5c;
+    --water1: #5cc4ff; --water2: #1769c2; --good: #4cc76a; --watch: #f2c14e; --low: #ef6f5c;
     --trwd: #3ddc84; --dallas: #ff7a45; --ntmwd: #c77dff; --other: #b8c1cc;
   }
   * { box-sizing: border-box; }
@@ -257,17 +257,17 @@ function sparkline(series, w = 110, h = 26, color = '#7fd3ff') {
 }
 
 /* ---------- 1. Reservoir listings ---------- */
-// One lake row: owner dot + name, level bar, % full. Bar and number share the level colors.
+// One lake row: name, level bar, % full. Bar and number share the level colors.
 const lakeRow = r => `
     <div class="lake-item" data-opens="${r.id}" title="${esc(r.name)}: ${fmt(r.cons)} of ${fmt(r.capacity)} acre-feet">
-      <span><i class="own-dot" style="background:${OWN[r.owner]}" title="${esc(D.owners[r.owner]?.short || '')}"></i>${esc(r.name)}${r.excludeFromTotals ? ' <span class="tag">not in totals</span>' : ''}</span>
+      <span>${esc(r.name)}${r.excludeFromTotals ? ' <span class="tag">not in totals</span>' : ''}</span>
       <div class="mini"><i style="width:${Math.min(100, r.pct)}%;background:${statusColor(r.pct)}"></i></div>
       <span class="p" style="color:${statusColor(r.pct)}">${Math.round(r.pct)}%</span>
     </div>`;
 const byLevel = (a, b) => (b.pct ?? -1) - (a.pct ?? -1);
 const LIST_HEAD = `<div class="lake-head"><span>Lake</span><span>Level</span><span>% full</span></div>`;
-const LEVEL_KEY = `<div class="level-key">Level colors: <b style="color:var(--good)">80% full or more</b> ·
-  <b style="color:var(--watch)">60 to 79%</b> · <b style="color:var(--low)">below 60%</b>. The dot before each name is the owner's color.</div>`;
+const LEVEL_KEY = `<div class="level-key">Level colors: <b style="color:var(--good)">green, 80% full or more</b> ·
+  <b style="color:var(--watch)">yellow, 60 to 79%</b> · <b style="color:var(--low)">red, below 60%</b>.</div>`;
 
 // Supplier rows: fullest first. The region row: grouped by supplier, then fullest first within each.
 function lakeList(lakes, grouped = false) {
