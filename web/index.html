@@ -782,7 +782,7 @@ function openDetail(id) {
       ${waterfall(items, b.dS)}
       <p class="note">${read}</p>
       <p>Observed change: <b>${fmt(b.dS)} acre-feet/day</b> (${fmt(b.dS / MGD_AFD)} MGD equivalent).
-      ${r.runwayDays ? ` If this week's decline held with no rain, the stored water would last about <b>${duration(r.runwayDays)}</b>.` : ' Storage is holding or rising.'}</p>
+      ${b.dS < 0 ? ' Storage is falling.' : ' Storage is holding or rising.'}</p>
       <table>
         ${b.inParts.map(p => `<tr><td>In · ${esc(p.name)}</td><td class="num">${fmt(p.cfs)} cfs</td></tr>`).join('')}
         ${b.outParts.map(p => `<tr><td>${p.sign > 0 ? 'Out' : 'Less'} · ${esc(p.name)}</td><td class="num">${fmt(p.cfs)} cfs</td></tr>`).join('')}
