@@ -12,7 +12,8 @@
     --trwd: #3ddc84; --dallas: #ff7a45; --ntmwd: #c77dff; --other: #b8c1cc;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; background: var(--bg); color-scheme: dark; }
+  body { overflow-x: hidden; }
   body { margin: 0; background: radial-gradient(1200px 700px at 70% -10%, #12324d 0%, var(--bg) 60%); color: var(--text);
          font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; }
   a { color: var(--water1); }
@@ -80,11 +81,12 @@
   .ribbon-card { padding: 10px 14px 4px; }
   #ribbon { width: 100%; height: auto; display: block; }
   .rib-flow { fill: none; stroke: #e8f7ff; stroke-linecap: round; stroke-dasharray: 2 16; animation: flow linear infinite; opacity: .55; }
-  .dials { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 8px; }
+  .dials { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 8px; }
+  .dial svg { max-width: 100%; height: auto; }
   .dials-h { margin: 18px 0 0; color: var(--dim); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
   .dial .g-feeds { color: #9fc3dd; font-size: 12px; margin-top: 2px; }
   .dial { padding: 10px 12px 8px; text-align: center; }
-  .dial .g-nm { color: #f2f7fb; font-size: 14px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dial .g-nm { color: #f2f7fb; font-size: 14px; font-weight: 700; letter-spacing: .2px; line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; justify-content: center; }
   .dial .g-v { font-size: 19px; font-weight: 700; margin-top: -4px; }
   .dial .g-v small { font-size: 12px; color: var(--dim); font-weight: 400; }
   .dial .g-s { font-size: 12px; }
