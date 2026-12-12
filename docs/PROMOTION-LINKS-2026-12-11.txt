@@ -1,0 +1,27 @@
+DFW LAKE WATCH: LINKS TO POST, ONE PER CHANNEL
+Each link opens the same page. The tag on the end tells the visitor counter where the visitor came from.
+Change the word after "utm_source=" to name a new group (letters, numbers and hyphens only).
+
+LinkedIn, your own post:
+https://dfwlakewatch.com/?utm_source=linkedin-profile
+
+LinkedIn group (one link per group; replace GROUPNAME):
+https://dfwlakewatch.com/?utm_source=linkedin-GROUPNAME
+
+Meetup group (replace GROUPNAME):
+https://dfwlakewatch.com/?utm_source=meetup-GROUPNAME
+
+Facebook:
+https://dfwlakewatch.com/?utm_source=facebook
+
+Nextdoor:
+https://dfwlakewatch.com/?utm_source=nextdoor
+
+Reddit:
+https://dfwlakewatch.com/?utm_source=reddit
+
+Email:
+https://dfwlakewatch.com/?utm_source=email
+
+Anywhere else, or in print:
+https://dfwlakewatch.com/
