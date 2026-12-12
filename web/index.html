@@ -3,7 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DFW Reservoir Watch</title>
+<title>DFW Lake Watch: live lake levels and river flows for Dallas-Fort Worth</title>
+<meta name="description" content="How full are the lakes that supply Dallas-Fort Worth? Live levels for 19 reservoirs, Trinity River flows against normal, and who owns the water. Free, updated daily.">
+<link rel="canonical" href="https://dfwlakewatch.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DFW Lake Watch">
+<meta property="og:url" content="https://dfwlakewatch.com/">
+<meta property="og:title" content="DFW Lake Watch: how full are the lakes that supply Dallas-Fort Worth?">
+<meta property="og:description" content="Live levels for 19 reservoirs, Trinity River flows against normal for the date, and who owns the water. Free to use.">
+<meta property="og:image" content="https://dfwlakewatch.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DFW Lake Watch: reservoir levels by water supplier for the Dallas-Fort Worth region">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DFW Lake Watch: how full are the lakes that supply Dallas-Fort Worth?">
+<meta name="twitter:description" content="Live levels for 19 reservoirs, Trinity River flows against normal for the date, and who owns the water. Free to use.">
+<meta name="twitter:image" content="https://dfwlakewatch.com/og.png">
+<script data-goatcounter="https://dfwlakewatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%238fdcff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%231769c2%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M32%203C32%203%2011%2028%2011%2040a21%2021%200%200%200%2042%200C53%2028%2032%203%2032%203z%27%20fill%3D%27url%28%23g%29%27%20stroke%3D%27%2307131f%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M16%2042q4-4%208%200t8%200t8%200t8%200%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20opacity%3D%27.85%27/%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2729%27%20rx%3D%274%27%20ry%3D%277%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.45%27%20transform%3D%27rotate%2825%2024%2029%29%27/%3E%3C/svg%3E">
 <style>
   :root {
@@ -171,6 +187,7 @@
   .feedback a { background: var(--good); color: #062010; font-weight: 700; padding: 10px 18px; border-radius: 8px; text-decoration: none; white-space: nowrap; }
   .rights { color: var(--dim); font-size: 12px; padding: 14px 28px 30px; border-top: 1px solid #ffffff14; margin: 0 28px; }
   .rights a { color: var(--text); font-weight: 600; text-decoration: none; }
+  .rights .legal { margin: 10px 0 0; max-width: 1100px; line-height: 1.5; } .rights .legal b { color: var(--text); }
   footer { color: var(--dim); font-size: 12px; padding: 0 28px 30px; max-width: 1100px; }
   @media (max-width: 1200px) { .district { grid-template-columns: 180px 1fr; grid-template-areas: "tank stats" "served served" "lakes lakes" "about about"; grid-template-rows: none; } }
   @media (max-width: 760px) { .district { grid-template-columns: 1fr; grid-template-areas: "tank" "stats" "served" "lakes" "about"; } nav.tabs { overflow-x: auto; }
@@ -183,7 +200,7 @@
 </head>
 <body>
 <header>
-  <h1>DFW <span>Reservoir Watch</span></h1>
+  <h1>DFW <span>Lake Watch</span></h1>
   <div class="asof" id="asof">Loading…</div>
   <button id="refresh" title="Pull fresh data from TWDB and USGS">Refresh data</button>
 </header>
@@ -194,7 +211,7 @@
   <a href="#rankings"><b>4</b>Lake Watch</a>
 </nav>
 <main>
-  <div class="note" style="margin:14px 0 4px">Lake levels and river flows are measured (Texas Water Development Board, USGS). City use totals come from each utility's <b>published annual reports</b>; how that use splits across lakes, and pipeline flows, are <b>estimates</b> built on the utilities' published supply plans. Updated every 3 hours. Click a supplier row to focus the page on it; click the DFW Region row to show everything again.</div>
+  <div class="note" style="margin:14px 0 4px">Lake levels and river flows are measured (Texas Water Development Board, USGS). City use totals come from each utility's <b>published annual reports</b>; how that use splits across lakes, and pipeline flows, are <b>estimates</b> built on the utilities' published supply plans. Updated several times a day; the time of the latest update is at the top of the page. Click a supplier row to focus the page on it; click the DFW Region row to show everything again.</div>
 
   <section id="listings">
     <h2>1 · Reservoir listings by water supplier</h2>
@@ -222,7 +239,9 @@
 <footer id="foot"></footer>
 <div class="feedback"><div><b>Like the page? Provide feedback!</b><span>Questions, corrections, or a lake you would like added. Every message is read.</span></div><a href="mailto:feedback@dfwlakewatch.com?subject=DFW%20Lake%20Watch%20feedback">feedback@dfwlakewatch.com</a></div>
 <div class="rights">© 2026 <a href="https://www.bfd-mapping.com/" target="_blank" rel="noopener">BFD-Mapping</a> · www.BFD-Mapping.com · All rights reserved.
-  Lake and river data are public records of the Texas Water Development Board and the U.S. Geological Survey; city use figures are from each utility's published reports.</div>
+  Lake and river data are public records of the Texas Water Development Board and the U.S. Geological Survey; city use figures are from each utility's published reports.
+  <p class="legal"><b>Not an official source.</b> DFW Lake Watch is an independent project of BFD-Mapping. It is not affiliated with or endorsed by the Texas Water Development Board, the U.S. Geological Survey, or any water supplier named here. Figures are provided as is, without warranty of any kind; they may be delayed, provisional or estimated, and the agencies revise them. Do not rely on this page for safety, flood, boating or emergency decisions; use the official sources.</p>
+  <p class="legal"><b>Privacy.</b> This page sets no cookies and asks for no personal information. Visits are counted anonymously with GoatCounter, which stores no personal data. The page is hosted by GitHub, which records visitor IP addresses in its server logs as any web host does.</p></div>
 <div class="tip" id="tip"></div>
 <aside class="drawer" id="drawer"><button class="x" id="close" aria-label="Close">×</button><div id="detail"></div></aside>
 

@@ -36,6 +36,7 @@ jobs:
         run: |
           mkdir -p _site/data
           cp web/index.html _site/index.html
+          cp web/og.png web/robots.txt web/sitemap.xml _site/
           cp data/snapshot.json _site/data/snapshot.json
           cp data/health.json _site/data/health.json
           touch _site/.nojekyll

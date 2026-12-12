@@ -1,4 +1,4 @@
-# DFW Reservoir Watch
+# DFW Lake Watch
 
 A live map of the Dallas-Fort Worth water supply: how full each major reservoir is, who owns it, and how water moves between the lakes, the rivers and the cities they serve.
 
@@ -20,9 +20,9 @@ Ownership notes are summaries of public descriptions; contract volumes are appro
 ## Running it
 - `python scripts/fetch.py` pulls the data and writes `data/snapshot.json`.
 - `python scripts/serve.py` serves the page locally at http://127.0.0.1:7190/.
-- Live at https://dfwlakewatch.com/ , rebuilt every 3 hours by `.github/workflows/pages.yml`.
+- Live at https://dfwlakewatch.com/ , rebuilt on GitHub's schedule by `.github/workflows/pages.yml` (hourly is requested; GitHub has been running it about twice a day).
 
-Python standard library only; the page uses no outside libraries.
+Python standard library only. The page's one outside script is the GoatCounter visitor counter (no cookies, no personal data); the link preview image is `web/og.png`.
 
 ## Copyright
 © 2026 BFD-Mapping ([www.BFD-Mapping.com](https://www.bfd-mapping.com/)). All rights reserved. The page design, code and model are not licensed for reuse. Lake and river data are public records of the Texas Water Development Board and the U.S. Geological Survey.

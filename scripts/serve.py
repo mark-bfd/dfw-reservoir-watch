@@ -1,4 +1,4 @@
-"""Serve the DFW Reservoir Watch page at http://127.0.0.1:7190/ and refresh the data
+"""Serve the DFW Lake Watch page at http://127.0.0.1:7190/ and refresh the data
 every 3 hours in the background. Local only (binds 127.0.0.1).
 
 Usage:  python scripts/serve.py
@@ -63,5 +63,5 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     threading.Thread(target=loop, daemon=True).start()
-    print(f"DFW Reservoir Watch on http://127.0.0.1:{PORT}/", flush=True)
+    print(f"DFW Lake Watch on http://127.0.0.1:{PORT}/", flush=True)
     http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
