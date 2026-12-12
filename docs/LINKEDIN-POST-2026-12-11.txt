@@ -1,0 +1,46 @@
+DFW LAKE WATCH: LINKEDIN POST DRAFTS (December 11, 2026)
+Two versions. Copy only the text between the lines. Figures are from the page on December 11; check the page and update them if you post on a later day.
+
+
+VERSION 1: YOUR OWN PROFILE
+------------------------------------------------------------
+How full are the lakes that supply Dallas-Fort Worth?
+
+As of today, 80.4 percent, down 1.9 points in the last 30 days.
+
+I built DFW Lake Watch to answer that question on one page. It shows:
+
+- The level of all 19 reservoirs that serve the region, grouped by the water supplier that owns them
+- Trinity River flow today against what is normal for this date
+- Where the water moves: which lakes and pipelines supply which cities
+
+Lake levels and river flows come from the Texas Water Development Board and the U.S. Geological Survey. Where a figure is my estimate, the page says so and shows its source.
+
+It is free. No sign-up, no ads, and it works on a phone.
+
+https://dfwlakewatch.com/?utm_source=linkedin-profile
+
+If you find it useful, a like or a share helps other people in North Texas find it. Corrections and requests for lakes to add are welcome; the feedback address is at the bottom of the page.
+
+#DFW #NorthTexas #Water #Dallas #FortWorth
+------------------------------------------------------------
+
+
+VERSION 2: GROUPS (shorter, no hashtags; replace GROUPNAME in the link)
+------------------------------------------------------------
+A free resource for anyone who follows North Texas water supply.
+
+I built DFW Lake Watch, a one-page view of the 19 reservoirs that serve Dallas-Fort Worth: how full each one is, which supplier owns it, how the Trinity River is flowing against normal for the date, and which lakes supply which cities. The region stands at 80.4 percent full today.
+
+The lake and river data come from the Texas Water Development Board and the U.S. Geological Survey. Estimates are labeled as estimates. There is no sign-up and no advertising.
+
+https://dfwlakewatch.com/?utm_source=linkedin-GROUPNAME
+
+I would value this group's feedback, especially corrections. If it is useful to you, a like helps others find it.
+------------------------------------------------------------
+
+
+NOTES FOR YOU (do not paste)
+- "19 reservoirs" includes Lake Texoma. The 80.4 percent regional figure covers the 18 water-supply lakes; Texoma is shown on the page but left out of the total.
+- Each group needs its own link so the visitor counter can tell the groups apart. The full list is in C:\Users\marks\dfw-reservoir-watch\docs\PROMOTION-LINKS-2026-12-11.txt
+- Read each group's rules before posting. Some groups do not allow links or self-promotion.
